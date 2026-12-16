@@ -1,0 +1,57 @@
+# FLUX.2 Klein 4B: M5 Pro experiments
+
+This is a first GPU access probe and isolated MPS FP16 GEMM baseline, not an inference engine or a full model benchmark. No model weights are required.
+
+## Build and run
+
+```sh
+cd ~/flux2-klein-m5
+clang++ -fobjc-arc -framework Foundation -framework Metal metal_probe.mm -o metal_probe
+clang++ -O2 -fobjc-arc -framework Foundation -framework Metal -framework MetalPerformanceShaders bench_gemm.mm -o bench_gemm
+./metal_probe
+./bench_gemm 32 64 128 3
+./bench_gemm 4144 27648 3072 5
+./bench_gemm 4144 3072 12288 5
+```
+
+Metal device access may be restricted inside a sandbox; run in a normal macOS terminal if the probe reports no device. The probe compiles its tiny shader at runtime, so the standalone `metal` compiler is not necessary for it.
+
+The matrices use constant inputs and validate every output against the expected FP16-input result. This catches basic indexing/execution errors but is not a representative numerical accuracy test. Two warmups precede measurements; reported time is GPU command-buffer time, excluding allocation and CPU initialization. We run the two GEMMs independently, with artificial data, not as a block. TFLOPS counts two operations per multiply-add. Do not extrapolate to full generation.
+
+## Measurements, 2026-12-17
+
+MacBook Pro, M5 Pro 16-core GPU, 24 GB unified memory, macOS 26.5.2, recommended Metal working set 17.76 GiB. MPS FP16, 5 measured runs after 2 warmups, S=4144 assumed, non-transposed synthetic matrices:
+
+| GEMM | Median GPU ms | Range ms | TFLOPS | Max absolute error |
+|---|---:|---:|---:|---:|
+| [4144,3072] x [3072,27648] | 27.558 | 27.506–27.655 | 25.54 | 0.000244141 |
+| [4144,12288] x [12288,3072] | 12.790 | 12.640–13.288 | 24.46 | 0.000244141 |
+
+No performance claim is implied for BF16, Metal 4 cooperative tensors, attention, or the full model. These are single-run-session measurements; repeat under controlled thermal/load conditions before comparisons.
+
+## Correct model dimensions and next work
+
+The official [config](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/transformer/config.json) and [model source](https://github.com/black-forest-labs/flux2/blob/main/src/flux2/model.py) specify 3072 hidden, 3x MLP width (9216), and SwiGLU's two input branches. Thus single-block linear1 output is 3*3072 + 2*9216 = 27648 and linear2 input is 3072 + 9216 = 12288. Its pre-norm is LayerNorm, while Q/K use QK normalization. There are 20 single and 5 double blocks with different operations, so multiplying a single block by 25 is invalid.
+
+The local Hugging Face cache has metadata only, not model weights. Neither mflux nor mlx was installed in system Python at the initial check; Xcode command-line tools are present but the standalone `metal` compiler is absent. A full baseline requires a reproducible installation, model download, fixed prompt/seed/scheduler, and instrumented stage timings. Keep cold and warm results separate and compare matched precision and quality. Quantization and removing padded tokens are not automatically lossless; verify against the actual pipeline and its masking/conditioning semantics. The Metal recommended working set is a budget, not evidence that a particular workload has swapped.
+
+Next: acquire and run a model baseline, then implement and compare a genuine tiled Metal attention kernel with a CPU/PyTorch FP32 reference including irregular lengths. Establish BF16 support and numerical parity before optimization. Measure peak process/system memory and swap over the run. The benchmark above is not that attention kernel.
+
+## MLX and attention prototype
+
+Python 3.12 environment: `.venv312` contains mflux 0.24.0, MLX 0.32.5 and PyTorch. Run outside the GPU-restricting sandbox:
+
+```sh
+.venv312/bin/python test_attention.py
+.venv312/bin/python bench_attention.py --seq 256 --heads 4 --reps 5
+```
+
+`attention.py` is a correctness-first Metal kernel using a SIMD group per query and FP32 running online softmax. It is not tiled FlashAttention, does not use Metal 4 cooperative matrix ops, and supports matching contiguous `[B,H,S,128]` Q/K/V with no mask only. The test compares FP32, FP16, and BF16 (same quantized inputs) against CPU PyTorch FP32 SDPA for S=1,7,33,129; including high-magnitude logits at S=129; maximum BF16 absolute error was 0.007807. It is not a full-model parity or quality test.
+
+On one small S=256, H=4 BF16 test, warm synchronized wall-time median over five calls was 0.707 ms for this prototype and 0.322 ms for MLX built-in SDPA. These are short and noisy, not full-size performance estimates. The built-in was faster; the prototype is not integrated into inference.
+
+A full BF16 weights download was initiated for the 1024x1024, 4-step, seed 42 mflux baseline using `--low-ram`. Loading, generation and stage timings are separate from the attention microbenchmarks. The command is:
+
+```sh
+/usr/bin/time -l .venv312/bin/mflux-generate-flux2 --model flux2-klein-4b --prompt 'A red ceramic fox on a wooden table, soft daylight' --seed 42 --width 1024 --height 1024 --steps 4 --guidance 1 --low-ram --make-conf --output baseline.png
+```
