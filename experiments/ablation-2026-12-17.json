@@ -1,0 +1,167 @@
+[
+  {
+    "variant": "baseline",
+    "repeat": 0,
+    "returncode": 0,
+    "wall_seconds": 10.573,
+    "loop_progress": "00:07<00:00,  1.89s/it",
+    "peak_mlx_gb": 9.21,
+    "peak_footprint_bytes": 10396736592,
+    "flags": [
+      "--low-ram"
+    ],
+    "image": "experiments/results/baseline-0.png",
+    "pixel_rmse": 0.0,
+    "pixel_psnr_db": null,
+    "pixel_cosine": 1.0,
+    "pixel_identical": true
+  },
+  {
+    "variant": "fp16_compute",
+    "repeat": 0,
+    "returncode": 0,
+    "wall_seconds": 11.175,
+    "loop_progress": "00:08<00:00,  2.03s/it",
+    "peak_mlx_gb": 9.28,
+    "peak_footprint_bytes": 10423032864,
+    "flags": [
+      "--low-ram",
+      "--compute-precision",
+      "float16"
+    ],
+    "image": "experiments/results/fp16_compute-0.png",
+    "pixel_rmse": 5.235234492702611,
+    "pixel_psnr_db": 33.752,
+    "pixel_cosine": 0.9994968157381539,
+    "pixel_identical": false
+  },
+  {
+    "variant": "quant4",
+    "repeat": 0,
+    "returncode": 0,
+    "wall_seconds": 11.172,
+    "loop_progress": "00:08<00:00,  2.04s/it",
+    "peak_mlx_gb": 9.16,
+    "peak_footprint_bytes": 10344504664,
+    "flags": [
+      "--low-ram",
+      "--quantize",
+      "4"
+    ],
+    "image": "experiments/results/quant4-0.png",
+    "pixel_rmse": 33.3851325552164,
+    "pixel_psnr_db": 17.66,
+    "pixel_cosine": 0.9798659996658295,
+    "pixel_identical": false
+  },
+  {
+    "variant": "baseline",
+    "repeat": 1,
+    "returncode": 0,
+    "wall_seconds": 10.832,
+    "loop_progress": "00:07<00:00,  1.94s/it",
+    "peak_mlx_gb": 9.21,
+    "peak_footprint_bytes": 10425064408,
+    "flags": [
+      "--low-ram"
+    ],
+    "image": "experiments/results/baseline-1.png",
+    "pixel_rmse": 0.0,
+    "pixel_psnr_db": null,
+    "pixel_cosine": 1.0,
+    "pixel_identical": true
+  },
+  {
+    "variant": "fp16_compute",
+    "repeat": 1,
+    "returncode": 0,
+    "wall_seconds": 11.882,
+    "loop_progress": "00:08<00:00,  2.18s/it",
+    "peak_mlx_gb": 9.28,
+    "peak_footprint_bytes": 10459683920,
+    "flags": [
+      "--low-ram",
+      "--compute-precision",
+      "float16"
+    ],
+    "image": "experiments/results/fp16_compute-1.png",
+    "pixel_rmse": 5.235234492702611,
+    "pixel_psnr_db": 33.752,
+    "pixel_cosine": 0.9994968157381539,
+    "pixel_identical": false
+  },
+  {
+    "variant": "quant4",
+    "repeat": 1,
+    "returncode": 0,
+    "wall_seconds": 13.596,
+    "loop_progress": "00:09<00:00,  2.49s/it",
+    "peak_mlx_gb": 9.16,
+    "peak_footprint_bytes": 10226310296,
+    "flags": [
+      "--low-ram",
+      "--quantize",
+      "4"
+    ],
+    "image": "experiments/results/quant4-1.png",
+    "pixel_rmse": 33.3851325552164,
+    "pixel_psnr_db": 17.66,
+    "pixel_cosine": 0.9798659996658295,
+    "pixel_identical": false
+  },
+  {
+    "variant": "baseline",
+    "repeat": 2,
+    "returncode": 0,
+    "wall_seconds": 12.056,
+    "loop_progress": "00:08<00:00,  2.14s/it",
+    "peak_mlx_gb": 9.21,
+    "peak_footprint_bytes": 10296384400,
+    "flags": [
+      "--low-ram"
+    ],
+    "image": "experiments/results/baseline-2.png",
+    "pixel_rmse": 0.0,
+    "pixel_psnr_db": null,
+    "pixel_cosine": 1.0,
+    "pixel_identical": true
+  },
+  {
+    "variant": "fp16_compute",
+    "repeat": 2,
+    "returncode": 0,
+    "wall_seconds": 11.757,
+    "loop_progress": "00:08<00:00,  2.15s/it",
+    "peak_mlx_gb": 9.28,
+    "peak_footprint_bytes": 10448460712,
+    "flags": [
+      "--low-ram",
+      "--compute-precision",
+      "float16"
+    ],
+    "image": "experiments/results/fp16_compute-2.png",
+    "pixel_rmse": 5.235234492702611,
+    "pixel_psnr_db": 33.752,
+    "pixel_cosine": 0.9994968157381539,
+    "pixel_identical": false
+  },
+  {
+    "variant": "quant4",
+    "repeat": 2,
+    "returncode": 0,
+    "wall_seconds": 12.731,
+    "loop_progress": "00:09<00:00,  2.34s/it",
+    "peak_mlx_gb": 9.16,
+    "peak_footprint_bytes": 10351713648,
+    "flags": [
+      "--low-ram",
+      "--quantize",
+      "4"
+    ],
+    "image": "experiments/results/quant4-2.png",
+    "pixel_rmse": 33.3851325552164,
+    "pixel_psnr_db": 17.66,
+    "pixel_cosine": 0.9798659996658295,
+    "pixel_identical": false
+  }
+]

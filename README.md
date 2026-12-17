@@ -1,6 +1,6 @@
 # FLUX.2 Klein 4B: M5 Pro experiments
 
-This is a first GPU access probe and isolated MPS FP16 GEMM baseline, not an inference engine or a full model benchmark. No model weights are required.
+This project contains M5 GPU probes, a correctness-first attention prototype, an actual FLUX.2 Klein 4B baseline, and an ablation harness. It is not yet a standalone serving engine. Model weights are needed only for end-to-end experiments.
 
 ## Build and run
 
@@ -33,9 +33,9 @@ No performance claim is implied for BF16, Metal 4 cooperative tensors, attention
 
 The official [config](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/transformer/config.json) and [model source](https://github.com/black-forest-labs/flux2/blob/main/src/flux2/model.py) specify 3072 hidden, 3x MLP width (9216), and SwiGLU's two input branches. Thus single-block linear1 output is 3*3072 + 2*9216 = 27648 and linear2 input is 3072 + 9216 = 12288. Its pre-norm is LayerNorm, while Q/K use QK normalization. There are 20 single and 5 double blocks with different operations, so multiplying a single block by 25 is invalid.
 
-The local Hugging Face cache has metadata only, not model weights. Neither mflux nor mlx was installed in system Python at the initial check; Xcode command-line tools are present but the standalone `metal` compiler is absent. A full baseline requires a reproducible installation, model download, fixed prompt/seed/scheduler, and instrumented stage timings. Keep cold and warm results separate and compare matched precision and quality. Quantization and removing padded tokens are not automatically lossless; verify against the actual pipeline and its masking/conditioning semantics. The Metal recommended working set is a budget, not evidence that a particular workload has swapped.
+The official model weights are now cached locally. Neither mflux nor mlx was installed in system Python at the initial check; Xcode command-line tools are present but the standalone `metal` compiler is absent. A full baseline requires a reproducible installation, model download, fixed prompt/seed/scheduler, and instrumented stage timings. Keep cold and warm results separate and compare matched precision and quality. Quantization and removing padded tokens are not automatically lossless; verify against the actual pipeline and its masking/conditioning semantics. The Metal recommended working set is a budget, not evidence that a particular workload has swapped.
 
-Next: acquire and run a model baseline, then implement and compare a genuine tiled Metal attention kernel with a CPU/PyTorch FP32 reference including irregular lengths. Establish BF16 support and numerical parity before optimization. Measure peak process/system memory and swap over the run. The benchmark above is not that attention kernel.
+Next: profile stage times and resident requests, then implement and compare a genuine tiled Metal attention kernel with a CPU/PyTorch FP32 reference including irregular lengths. Establish BF16 support and numerical parity before optimization. Measure peak process/system memory and swap over the run. The benchmark above is not that attention kernel.
 
 ## MLX and attention prototype
 
@@ -63,3 +63,5 @@ The [before/after architecture reading guide](docs/diagrams/README.md) links edi
 Official black-forest-labs/FLUX.2-klein-4B, revision `e7b7dc27f91deacad38e78976d1f2b499d76a294`, mflux 0.24.0, MLX 0.32.5, M5 Pro 24 GB, BF16 weights, `--low-ram`, seed 42, 4 steps, 1024x1024, guidance 1. The prompt and command are above.
 
 One fresh-process run with weights cached and `HF_HUB_OFFLINE=1` took **10.65 s wall clock**, including model setup and image save, with 7.52 s reported for the four-step progress loop. The first download-inclusive run reported 12.3 s for that loop; its 1065 s wall time includes downloading and is not inference latency. Both outputs had identical RGB pixels. Peak MLX memory was 9.21 GB on each run. No per-stage timings or warm resident-server measurements yet; these are single observations, not a statistically stable benchmark. The custom attention kernel was not used.
+
+See the [ablation results](experiments/RESULTS.md) and [framework implementation plan](docs/framework-plan.md).

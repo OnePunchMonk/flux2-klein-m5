@@ -1,0 +1,34 @@
+[
+  {
+    "variant": "baseline",
+    "repeat": 0,
+    "returncode": 0,
+    "wall_seconds": 11.334,
+    "loop_progress": "00:07<00:00,  1.95s/it",
+    "peak_mlx_gb": 9.21,
+    "peak_footprint_bytes": 10416626768,
+    "flags": [
+      "--low-ram"
+    ],
+    "image": "experiments/results/residency/baseline-0.png",
+    "pixel_rmse": 0.0,
+    "pixel_psnr_db": null,
+    "pixel_cosine": 1.0,
+    "pixel_identical": true
+  },
+  {
+    "variant": "no_low_ram",
+    "repeat": 0,
+    "returncode": 0,
+    "wall_seconds": 14.278,
+    "loop_progress": "00:10<00:00,  2.73s/it",
+    "peak_mlx_gb": 9.21,
+    "peak_footprint_bytes": 12544188264,
+    "flags": [],
+    "image": "experiments/results/residency/no_low_ram-0.png",
+    "pixel_rmse": 0.0,
+    "pixel_psnr_db": null,
+    "pixel_cosine": 1.0,
+    "pixel_identical": true
+  }
+]
