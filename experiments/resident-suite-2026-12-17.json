@@ -1,0 +1,118 @@
+{
+  "prompt_cache": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "steps": 4,
+    "note": "Two prompts, three paired seeds each; first occurrence per prompt is a miss; fixed arm ordering.",
+    "rgb_parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "arms": [
+      {
+        "arm": "off",
+        "seconds": [
+          13.963,
+          17.141,
+          10.66,
+          9.867,
+          9.721,
+          9.86
+        ],
+        "cache_hits": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "peak_mlx_bytes": 15533795262,
+        "peak_footprint_bytes": 16778243424,
+        "swap_before": "total = 5120.00M  used = 3531.00M  free = 1589.00M  (encrypted)",
+        "swap_after": "total = 10240.00M  used = 9269.56M  free = 970.44M  (encrypted)",
+        "pageouts_before": 284121,
+        "pageouts_after": 285227
+      },
+      {
+        "arm": "on",
+        "seconds": [
+          9.908,
+          9.117,
+          8.991,
+          10.237,
+          9.18,
+          9.062
+        ],
+        "cache_hits": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "peak_mlx_bytes": 15541665726,
+        "peak_footprint_bytes": 16643222832,
+        "swap_before": "total = 10240.00M  used = 9269.56M  free = 970.44M  (encrypted)",
+        "swap_after": "total = 10240.00M  used = 9049.25M  free = 1190.75M  (encrypted)",
+        "pageouts_before": 285227,
+        "pageouts_after": 285633
+      }
+    ]
+  },
+  "context_projection": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "steps": 4,
+    "note": "Two prompts, one paired seed each, prompt cache disabled, fixed arm ordering.",
+    "rgb_parity": [
+      true,
+      true
+    ],
+    "arms": [
+      {
+        "arm": "off",
+        "seconds": [
+          9.728,
+          9.561
+        ],
+        "cache_hits": [
+          false,
+          false
+        ],
+        "peak_mlx_bytes": 15533795262,
+        "peak_footprint_bytes": 16651349392,
+        "swap_before": "total = 9216.00M  used = 8635.69M  free = 580.31M  (encrypted)",
+        "swap_after": "total = 10240.00M  used = 9093.88M  free = 1146.12M  (encrypted)",
+        "pageouts_before": 285723,
+        "pageouts_after": 285878
+      },
+      {
+        "arm": "on",
+        "seconds": [
+          9.634,
+          10.012
+        ],
+        "cache_hits": [
+          false,
+          false
+        ],
+        "peak_mlx_bytes": 15529076670,
+        "peak_footprint_bytes": 16608914688,
+        "swap_before": "total = 10240.00M  used = 9093.88M  free = 1146.12M  (encrypted)",
+        "swap_after": "total = 10240.00M  used = 8998.25M  free = 1241.75M  (encrypted)",
+        "pageouts_before": 285878,
+        "pageouts_after": 285998
+      }
+    ]
+  }
+}

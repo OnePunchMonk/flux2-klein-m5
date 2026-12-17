@@ -27,8 +27,8 @@
       "y": 85,
       "width": 1100,
       "height": 25,
-      "text": "Experimental mflux adapter; 1024px same prompt + seed",
-      "originalText": "Experimental mflux adapter; 1024px same prompt + seed",
+      "text": "Experimental mflux adapter; two prompts, 1024px, four steps",
+      "originalText": "Experimental mflux adapter; two prompts, 1024px, four steps",
       "fontSize": 18,
       "fontFamily": 3,
       "strokeColor": "#64748b"
@@ -177,8 +177,8 @@
       "y": 415,
       "width": 1050,
       "height": 150,
-      "text": "SECOND REQUEST: one uninstrumented observation per side\n\nCache off: request 10.495 s  |  cache hit: 9.003 s\nOutput RGB pixels identical to cache-off and mflux baseline.\nPeak MLX: 15.53 GB. Generation time excludes model init / save.",
-      "originalText": "SECOND REQUEST: one uninstrumented observation per side\n\nCache off: request 10.495 s  |  cache hit: 9.003 s\nOutput RGB pixels identical to cache-off and mflux baseline.\nPeak MLX: 15.53 GB. Generation time excludes model init / save.",
+      "text": "SIX MATCHED REQUESTS: all RGB outputs identical\n\nFour hit positions: median 10.26 s off / 9.09 s on\nGlobal swap rose 3.53 -> 9.27 GB during off arm.\nFixed order + system pressure confound speed comparison.",
+      "originalText": "SIX MATCHED REQUESTS: all RGB outputs identical\n\nFour hit positions: median 10.26 s off / 9.09 s on\nGlobal swap rose 3.53 -> 9.27 GB during off arm.\nFixed order + system pressure confound speed comparison.",
       "fontSize": 18,
       "fontFamily": 3,
       "strokeColor": "#374151"
@@ -190,8 +190,8 @@
       "y": 620,
       "width": 1120,
       "height": 70,
-      "text": "Current scope: fixed Klein 4B model and exact repeated prompt.\nNeeds varied prompts, repeats, cold/warm tests and memory tuning.",
-      "originalText": "Current scope: fixed Klein 4B model and exact repeated prompt.\nNeeds varied prompts, repeats, cold/warm tests and memory tuning.",
+      "text": "Projection-hoisting pilot: correct pixels, no consistent speed win.\nCandidate removed; repeat cache tests under controlled memory conditions.",
+      "originalText": "Projection-hoisting pilot: correct pixels, no consistent speed win.\nCandidate removed; repeat cache tests under controlled memory conditions.",
       "fontSize": 17,
       "fontFamily": 3,
       "strokeColor": "#b91c1c"

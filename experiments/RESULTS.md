@@ -30,3 +30,18 @@ All four runs reported 15.53 GB peak MLX allocation. Same prompt and seed, BF16,
 The `flux_engine` adapter uses mflux for the actual model execution. It retains model components and adds a bounded per-instance exact-prompt LRU; requests are serialized. Cache off (`--cache-mb 0`) and on (64 MB) ran in separate fresh processes, each issuing two 1024px requests with the same prompt and seed. This is a single pair, not an established median. The second `generate_image` call, excluding model initialization and PNG save, was **10.495 s off vs 9.003 s on**. Both 1024px RGB outputs matched each other and the prior mflux BF16 baseline pixel-for-pixel. Both processes reported 15.53 GB peak MLX allocation. Cache entry: 7,872,512 logical array bytes. Note physical allocation and process footprint can differ.
 
 A 512px smoke covered cache miss, exact-prompt hit, and changed-prompt miss; repeated outputs matched and changing the prompt changed the image. Unit tests check LRU limits, failure/oversize behavior, and simultaneous requests for one cache key. They do not establish safety under model hot reload, adapter changes, multiple model instances, arbitrary external mutation of cached arrays, or high concurrent throughput. The current engine is an experimental local JSONL adapter, not a production service or a standalone implementation of FLUX.2.
+
+## Repeated resident cache suite and projection candidate
+
+Two prompts (red ceramic fox; blue paper boat), seeds 42/43/42, 1024px, four steps, one resident process per arm. Six cache-off requests and six matched cache-on requests ran in a fixed order; the first occurrence of each prompt is a cache miss. All six paired RGB images were identical.
+
+| Arm | Request times, seconds | Peak MLX | Peak process footprint |
+|---|---|---:|---:|
+| Cache off | 13.96, 17.14, 10.66, 9.87, 9.72, 9.86 | 15.53 GB | 16.78 GB |
+| Cache on | 9.91, 9.12, 8.99, 10.24, 9.18, 9.06 | 15.54 GB | 16.64 GB |
+
+For the four matching cache-hit positions, medians were 10.26 s off and 9.09 s on. **Do not treat this as a clean speedup**: global swap used grew from 3.53 GB to 9.27 GB during the off arm, while the on arm started with that existing swap and ended at 9.05 GB. Global pageouts rose 1,106 and 406 respectively. These are system-wide observations, not proof of process-specific paging; fixed ordering and external load confound comparison. Peak MLX allocation, physical resident footprint and global swap are distinct measures.
+
+A separate two-prompt, one-seed-per-prompt pilot tested hoisting the text context projection outside the compiled denoising graph, with prompt cache disabled in both arms. Off times were 9.728 and 9.561 s; hoisted times 9.634 and 10.012 s. Both paired images matched exactly, but no consistent win was observed. The experimental change was removed. An earlier attempt to evaluate a projection inside `mx.compile` failed because MLX disallows `mx.eval` inside transformed functions; the tested version moved it outside the compiled graph. This is not a comprehensive projection performance study.
+
+Reproduce the cache comparison with `.venv312/bin/python experiments/resident_suite.py`. The removed projection candidate cannot be rerun without reimplementing it. Curated records: `resident-suite-2026-12-17.json`. Raw images and system samples remain local in `experiments/results/resident-suite/` and are not committed.
