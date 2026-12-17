@@ -1,0 +1,20 @@
+{"type":"excalidraw","version":2,"source":"https://excalidraw.com","appState":{"viewBackgroundColor":"#ffffff"},"files":{},"elements":[
+{"id":"title","type":"text","x":60,"y":30,"width":1110,"height":40,"text":"LLD | inside one single-stream block","originalText":"LLD | inside one single-stream block","fontSize":30,"fontFamily":3,"strokeColor":"#1e40af"},
+{"id":"subtitle","type":"text","x":60,"y":80,"width":1100,"height":30,"text":"Shapes for S = 4096 image + 48 text tokens; x20 per step","originalText":"Shapes for S = 4096 image + 48 text tokens; x20 per step","fontSize":18,"fontFamily":3,"strokeColor":"#64748b"},
+{"id":"input","type":"rectangle","x":70,"y":155,"width":275,"height":110,"strokeColor":"#6d28d9","backgroundColor":"#ddd6fe","fillStyle":"solid","strokeWidth":2},
+{"id":"inputt","type":"text","x":90,"y":175,"width":245,"height":90,"text":"Z [4144,3072]\nLayerNorm + shift\n+ scale from timestep","originalText":"Z [4144,3072]\nLayerNorm + shift\n+ scale from timestep","fontSize":16,"fontFamily":3,"strokeColor":"#374151"},
+{"id":"proj","type":"rectangle","x":440,"y":155,"width":320,"height":110,"strokeColor":"#1e3a5f","backgroundColor":"#93c5fd","fillStyle":"solid","strokeWidth":2},
+{"id":"projt","type":"text","x":460,"y":175,"width":290,"height":90,"text":"linear1\n[4144,3072] x\n[3072,27648]","originalText":"linear1\n[4144,3072] x\n[3072,27648]","fontSize":16,"fontFamily":3,"strokeColor":"#374151"},
+{"id":"arrow1","type":"arrow","x":350,"y":210,"width":85,"height":0,"points":[[0,0],[85,0]],"strokeColor":"#1e3a5f","strokeWidth":2,"endArrowhead":"arrow"},
+{"id":"splitup","type":"arrow","x":765,"y":200,"width":90,"height":-55,"points":[[0,55],[45,55],[45,0],[90,0]],"strokeColor":"#1e3a5f","strokeWidth":2,"endArrowhead":"arrow"},
+{"id":"splitdown","type":"arrow","x":765,"y":265,"width":90,"height":100,"points":[[0,0],[45,0],[45,100],[90,100]],"strokeColor":"#1e3a5f","strokeWidth":2,"endArrowhead":"arrow"},
+{"id":"attn","type":"rectangle","x":860,"y":105,"width":310,"height":115,"strokeColor":"#1e3a5f","backgroundColor":"#93c5fd","fillStyle":"solid","strokeWidth":2},
+{"id":"attnt","type":"text","x":880,"y":120,"width":280,"height":95,"text":"QKV: 3 x 3072\nQK norm -> 4D RoPE\nSDPA: 24 heads x 128\noutput [4144,3072]","originalText":"QKV: 3 x 3072\nQK norm -> 4D RoPE\nSDPA: 24 heads x 128\noutput [4144,3072]","fontSize":16,"fontFamily":3,"strokeColor":"#374151"},
+{"id":"mlp","type":"rectangle","x":860,"y":320,"width":310,"height":100,"strokeColor":"#1e3a5f","backgroundColor":"#93c5fd","fillStyle":"solid","strokeWidth":2},
+{"id":"mlpt","type":"text","x":880,"y":335,"width":285,"height":80,"text":"MLP: 2 x 9216\nSiLU(gate) * up\noutput [4144,9216]","originalText":"MLP: 2 x 9216\nSiLU(gate) * up\noutput [4144,9216]","fontSize":16,"fontFamily":3,"strokeColor":"#374151"},
+{"id":"join","type":"rectangle","x":440,"y":490,"width":535,"height":120,"strokeColor":"#047857","backgroundColor":"#a7f3d0","fillStyle":"solid","strokeWidth":2},
+{"id":"joint","type":"text","x":460,"y":505,"width":500,"height":100,"text":"concat attention + MLP -> [4144,12288]\nlinear2: [12288,3072]\noutput = Z + timestep_gate * linear2(...) ","originalText":"concat attention + MLP -> [4144,12288]\nlinear2: [12288,3072]\noutput = Z + timestep_gate * linear2(...) ","fontSize":16,"fontFamily":3,"strokeColor":"#374151"},
+{"id":"join_a","type":"arrow","x":1175,"y":210,"width":235,"height":280,"points":[[0,0],[35,0],[35,265],[-200,265],[-200,280]],"strokeColor":"#1e3a5f","strokeWidth":2,"endArrowhead":"arrow"},
+{"id":"join_b","type":"arrow","x":860,"y":425,"width":-65,"height":60,"points":[[0,0],[-65,0],[-65,60]],"strokeColor":"#1e3a5f","strokeWidth":2,"endArrowhead":"arrow"},
+{"id":"note","type":"text","x":70,"y":655,"width":1100,"height":50,"text":"GEMM-only MPS FP16: 27.56 ms + 12.79 ms on this M5 Pro.\nNot full-block time; attention, norms, activation and residual are extra.","originalText":"GEMM-only MPS FP16: 27.56 ms + 12.79 ms on this M5 Pro.\nNot full-block time; attention, norms, activation and residual are extra.","fontSize":16,"fontFamily":3,"strokeColor":"#b91c1c"}
+]}

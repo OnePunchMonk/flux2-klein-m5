@@ -55,3 +55,5 @@ A full BF16 weights download was initiated for the 1024x1024, 4-step, seed 42 mf
 ```sh
 /usr/bin/time -l .venv312/bin/mflux-generate-flux2 --model flux2-klein-4b --prompt 'A red ceramic fox on a wooden table, soft daylight' --seed 42 --width 1024 --height 1024 --steps 4 --guidance 1 --low-ram --make-conf --output baseline.png
 ```
+
+The [before/after architecture reading guide](docs/diagrams/README.md) links editable Excalidraw files and PNG previews. The BF16 download attempt failed after an Xet response decoding error; no full-model timing or PNG was produced. `test_attention_long.py` adds a bounded one-head 4144-token BF16 test against four FP32 SDPA query rows; it is a synthetic correctness test, not full model validation.
