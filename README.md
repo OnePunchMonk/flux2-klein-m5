@@ -67,3 +67,14 @@ One fresh-process run with weights cached and `HF_HUB_OFFLINE=1` took **10.65 s 
 See the [ablation results](experiments/RESULTS.md) and [framework implementation plan](docs/framework-plan.md).
 
 Track [model coverage and blockers](experiments/MODEL_STATUS.md), including the interrupted Z-Image-Turbo smoke, before drawing cross-model conclusions.
+
+## Experimental resident engine
+
+`flux_engine` is a local sequential FLUX.2 Klein 4B JSONL adapter over mflux, with an optional bounded per-model prompt embedding cache. It is not a standalone backend. Run outside a GPU-restricted sandbox with cached official weights:
+
+```sh
+echo '{"prompt":"A ceramic fox", "seed":42, "output":"fox.png"}' | HF_HUB_OFFLINE=1 .venv312/bin/python -m flux_engine
+.venv312/bin/python -m unittest discover -s tests -v
+```
+
+Set `--cache-mb 0` to disable caching. Keep the process alive to submit additional JSON lines. The adapter retains model components and can use substantially more memory than single-request `--low-ram`; see [measurements and limitations](experiments/RESULTS.md).

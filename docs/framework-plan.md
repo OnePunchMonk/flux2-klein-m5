@@ -1,6 +1,6 @@
 # FLUX.2 Klein M5 serving framework: implementation plan
 
-The goal is fast, correct serving on this M5 Pro, using the official 4B distilled checkpoint. The current code is an experiment harness and an attention prototype; it is not yet a server or a replacement for mflux.
+The goal is fast, correct serving on this M5 Pro, using the official 4B distilled checkpoint. The current code includes an experiment harness, attention prototype and experimental local sequential resident adapter over mflux. It is not a standalone backend or production server.
 
 ## Measurement contract
 

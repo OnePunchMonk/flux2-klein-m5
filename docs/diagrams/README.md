@@ -5,7 +5,7 @@
 
 3. **[Single-block LLD](03-single-block.png)** ([editable](03-single-block.excalidraw)) traces LayerNorm, the QKV/MLP split, attention, SwiGLU and the residual using the corrected shapes.
 
-4. **[Resident prompt-cache LLD](04-resident-cache.png)** ([editable](04-resident-cache.excalidraw)) shows the diagnostic repeated-prompt cache, its first A/B pair and validation limits. A second pair is in the experiment results.
+4. **[Resident prompt-cache LLD](04-resident-cache.png)** ([editable](04-resident-cache.excalidraw)) shows the experimental resident engine, bounded prompt cache, one 1024px pair and validation limits.
 
 PNG previews were rendered with a local fallback after the skill renderer could not load its external module; they were visually inspected.
 
