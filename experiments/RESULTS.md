@@ -13,3 +13,14 @@ The two candidates were not faster in this small fresh-process pilot. Q4 is mflu
 An additional **single pair** compared `--low-ram` vs no flag: 11.334 vs 14.278 s wall, and 10.42 vs 12.54 GB peak process footprint respectively; RGB images were identical. This is suggestive only, not a reliable speedup estimate. mflux's standard mode also evicts the text encoder; low-RAM changes other lifetimes and cache limits. `/usr/bin/time`'s per-process `swaps` value is not a system-wide swap delta.
 
 The standalone Q4 setting starts from the same BF16 source checkpoint and quantizes on load. Saved/prequantized weights and resident repeated requests require separate experiments before deciding whether Q4 helps deployment. Fixed arm order and possible contention/thermal variation limit conclusions. None of these runs exercised our custom attention prototype. The JSON records are committed next to this file; generated PNGs and verbose logs are local and gitignored.
+
+## Resident repeated-prompt cache: diagnostic pilot
+
+The profiling wrapper forces `mx.eval` at prompt, each DiT prediction and VAE boundaries; its times are diagnostic and cannot be equated with uninstrumented service latency. With `--seed 42 42`, mflux retains encoder and transformer for two requests in one process. The cache is an in-process prototype for a single fixed model/config, keyed by prompt, negative prompt and guidance. It is not a general server cache and has no eviction or concurrency policy.
+
+| Pair | Second request, no cache | Second request, cache hit | RGB parity |
+|---|---:|---:|---|
+| 1 | 20.819 s (encode 7.509 s) | 9.203 s (encode 0.000012 s) | identical |
+| 2 | 15.748 s (encode 4.426 s) | 10.998 s (encode 0.000011 s) | identical |
+
+All four runs reported 15.53 GB peak MLX allocation. Same prompt and seed, BF16, 1024px; only one prompt was tested. Request duration excludes saving the image. Cache hits improve this repeated-prompt diagnostic, but fixed arm order, different non-encode stage times and two observations prevent attributing the entire request delta to the cache. Cache misses, changed prompts, bounded memory, keys including model/adapters/encoder config, lifecycle, concurrent access and true uninstrumented warm server latency remain to be tested. The profiler's model-init duration is not full load time because MLX work is lazy.

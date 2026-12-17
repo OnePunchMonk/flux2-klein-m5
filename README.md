@@ -65,3 +65,5 @@ Official black-forest-labs/FLUX.2-klein-4B, revision `e7b7dc27f91deacad38e78976d
 One fresh-process run with weights cached and `HF_HUB_OFFLINE=1` took **10.65 s wall clock**, including model setup and image save, with 7.52 s reported for the four-step progress loop. The first download-inclusive run reported 12.3 s for that loop; its 1065 s wall time includes downloading and is not inference latency. Both outputs had identical RGB pixels. Peak MLX memory was 9.21 GB on each run. No per-stage timings or warm resident-server measurements yet; these are single observations, not a statistically stable benchmark. The custom attention kernel was not used.
 
 See the [ablation results](experiments/RESULTS.md) and [framework implementation plan](docs/framework-plan.md).
+
+Track [model coverage and blockers](experiments/MODEL_STATUS.md), including the interrupted Z-Image-Turbo smoke, before drawing cross-model conclusions.

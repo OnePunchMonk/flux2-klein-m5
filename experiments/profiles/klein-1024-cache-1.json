@@ -1,0 +1,118 @@
+{
+  "note": "Diagnostic timing with additional mx.eval synchronization; see CLI arguments.",
+  "argv": [
+    "--model",
+    "flux2-klein-4b",
+    "--prompt",
+    "A red ceramic fox on a wooden table, soft daylight",
+    "--seed",
+    "42",
+    "42",
+    "--width",
+    "1024",
+    "--height",
+    "1024",
+    "--steps",
+    "4",
+    "--guidance",
+    "1",
+    "--low-ram",
+    "--output",
+    "experiments/results/profile-cached-{seed}.png"
+  ],
+  "prompt_cache_enabled": true,
+  "records": [
+    {
+      "stage": "model_init",
+      "seconds": 0.475538,
+      "mlx_active_bytes": 20,
+      "mlx_peak_bytes": 8600
+    },
+    {
+      "stage": "prompt_encode",
+      "seconds": 1.415904,
+      "cache_hit": false,
+      "mlx_active_bytes": 6236051208,
+      "mlx_peak_bytes": 6785018732
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 4.042527,
+      "mlx_active_bytes": 13989303124,
+      "mlx_peak_bytes": 15320525652
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 2.325845,
+      "mlx_active_bytes": 13990351696,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 2.28888,
+      "mlx_active_bytes": 14047032144,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 2.310901,
+      "mlx_active_bytes": 13990351696,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "vae_decode",
+      "seconds": 1.521211,
+      "mlx_active_bytes": 6343746418,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "request",
+      "seconds": 14.421233,
+      "mlx_active_bytes": 6335292274,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "prompt_encode",
+      "seconds": 1.2e-05,
+      "cache_hit": true,
+      "mlx_active_bytes": 6335292274,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 1.973092,
+      "mlx_active_bytes": 14088544190,
+      "mlx_peak_bytes": 15435602768
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 1.977893,
+      "mlx_active_bytes": 14117955514,
+      "mlx_peak_bytes": 15534839738
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 1.793211,
+      "mlx_active_bytes": 14117922746,
+      "mlx_peak_bytes": 15534839738
+    },
+    {
+      "stage": "dit_prediction",
+      "seconds": 1.8274,
+      "mlx_active_bytes": 14089592762,
+      "mlx_peak_bytes": 15534839738
+    },
+    {
+      "stage": "vae_decode",
+      "seconds": 1.530376,
+      "mlx_active_bytes": 6343746418,
+      "mlx_peak_bytes": 15534839738
+    },
+    {
+      "stage": "request",
+      "seconds": 9.20324,
+      "mlx_active_bytes": 6335292274,
+      "mlx_peak_bytes": 15534839738
+    }
+  ]
+}
