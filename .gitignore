@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 /bench_gemm
 /metal_probe
-/baseline.png
-/baseline.png.metadata.json
+/baseline*.png
+/baseline*.png.metadata.json
 .DS_Store
+/baseline*.metadata.json

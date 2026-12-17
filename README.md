@@ -56,4 +56,10 @@ A full BF16 weights download was initiated for the 1024x1024, 4-step, seed 42 mf
 /usr/bin/time -l .venv312/bin/mflux-generate-flux2 --model flux2-klein-4b --prompt 'A red ceramic fox on a wooden table, soft daylight' --seed 42 --width 1024 --height 1024 --steps 4 --guidance 1 --low-ram --make-conf --output baseline.png
 ```
 
-The [before/after architecture reading guide](docs/diagrams/README.md) links editable Excalidraw files and PNG previews. The BF16 download attempt failed after an Xet response decoding error; no full-model timing or PNG was produced. `test_attention_long.py` adds a bounded one-head 4144-token BF16 test against four FP32 SDPA query rows; it is a synthetic correctness test, not full model validation.
+The [before/after architecture reading guide](docs/diagrams/README.md) links editable Excalidraw files and PNG previews. The first BF16 download failed with an Xet response decoding error. A retry with Xet disabled succeeded. `test_attention_long.py` adds a bounded one-head 4144-token BF16 test against four FP32 SDPA query rows; it is a synthetic correctness test, not full model validation.
+
+## 1024px mflux baseline (2026-12-17)
+
+Official black-forest-labs/FLUX.2-klein-4B, revision `e7b7dc27f91deacad38e78976d1f2b499d76a294`, mflux 0.24.0, MLX 0.32.5, M5 Pro 24 GB, BF16 weights, `--low-ram`, seed 42, 4 steps, 1024x1024, guidance 1. The prompt and command are above.
+
+One fresh-process run with weights cached and `HF_HUB_OFFLINE=1` took **10.65 s wall clock**, including model setup and image save, with 7.52 s reported for the four-step progress loop. The first download-inclusive run reported 12.3 s for that loop; its 1065 s wall time includes downloading and is not inference latency. Both outputs had identical RGB pixels. Peak MLX memory was 9.21 GB on each run. No per-stage timings or warm resident-server measurements yet; these are single observations, not a statistically stable benchmark. The custom attention kernel was not used.

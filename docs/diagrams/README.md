@@ -1,6 +1,6 @@
 # Reading guide
 
-1. **[Before: current mflux path](01-current.png)** ([editable](01-current.excalidraw)) follows the installed mflux 0.24.0 request and the Python/MLX process boundary. The four denoising steps and block shapes are model facts; the current system has not yet completed a 1024px baseline.
+1. **[Before: current mflux path](01-current.png)** ([editable](01-current.excalidraw)) follows the installed mflux 0.24.0 request and the Python/MLX process boundary. The four denoising steps and block shapes are model facts; see the project README for the measured 1024px baseline.
 2. **[After: proposed staged design](02-proposed.png)** ([editable](02-proposed.excalidraw)) shows target ownership and lifetimes. It is a design, not a claim that hard eviction, fused GEMMs, quantization, or cache have been implemented or validated.
 
 3. **[Single-block LLD](03-single-block.png)** ([editable](03-single-block.excalidraw)) traces LayerNorm, the QKV/MLP split, attention, SwiGLU and the residual using the corrected shapes.
