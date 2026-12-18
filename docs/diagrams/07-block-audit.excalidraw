@@ -1,0 +1,200 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {},
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 60,
+      "y": 35,
+      "width": 1110,
+      "height": 40,
+      "text": "LLD | 25-block Q4 projection audit",
+      "originalText": "LLD | 25-block Q4 projection audit",
+      "fontSize": 30,
+      "fontFamily": 3,
+      "strokeColor": "#1e40af"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 60,
+      "y": 85,
+      "width": 1100,
+      "height": 25,
+      "text": "Saved Klein 4B weights; synthetic inputs; per-projection results",
+      "originalText": "Saved Klein 4B weights; synthetic inputs; per-projection results",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#64748b"
+    },
+    {
+      "id": "p",
+      "type": "ellipse",
+      "x": 75,
+      "y": 180,
+      "width": 210,
+      "height": 95,
+      "strokeColor": "#c2410c",
+      "backgroundColor": "#fed7aa",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "pt",
+      "type": "text",
+      "x": 100,
+      "y": 205,
+      "width": 185,
+      "height": 60,
+      "text": "Q4 checkpoint\n25 blocks",
+      "originalText": "Q4 checkpoint\n25 blocks",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "cache",
+      "type": "rectangle",
+      "x": 380,
+      "y": 150,
+      "width": 330,
+      "height": 150,
+      "strokeColor": "#6d28d9",
+      "backgroundColor": "#ddd6fe",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "ct",
+      "type": "text",
+      "x": 400,
+      "y": 170,
+      "width": 290,
+      "height": 120,
+      "text": "5 DOUBLE blocks\n2 streams / block\nQ, K, V separate\n10 groups tested\n4096 image / 512 text",
+      "originalText": "5 DOUBLE blocks\n2 streams / block\nQ, K, V separate\n10 groups tested\n4096 image / 512 text",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "dit",
+      "type": "rectangle",
+      "x": 805,
+      "y": 150,
+      "width": 360,
+      "height": 150,
+      "strokeColor": "#1e3a5f",
+      "backgroundColor": "#93c5fd",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "dt",
+      "type": "text",
+      "x": 825,
+      "y": 170,
+      "width": 320,
+      "height": 120,
+      "text": "20 SINGLE blocks\nQKV + MLP fused\nvs split projection\n20 groups tested\n4144 tokens",
+      "originalText": "20 SINGLE blocks\nQKV + MLP fused\nvs split projection\n20 groups tested\n4144 tokens",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "x": 290,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a2",
+      "type": "arrow",
+      "x": 715,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "line",
+      "type": "line",
+      "x": 65,
+      "y": 385,
+      "width": 1090,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1090,
+          0
+        ]
+      ],
+      "strokeColor": "#64748b",
+      "strokeWidth": 2
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "x": 70,
+      "y": 415,
+      "width": 1050,
+      "height": 150,
+      "text": "TARGET-SHAPE MICROBENCHMARK: 3 samples / block\n\nDouble image: separate 9.436 ms / fused 9.489 ms\nSingle: existing fused 28.223 ms / split 30.009 ms\nAll tested projection outputs match; no end-to-end claim.",
+      "originalText": "TARGET-SHAPE MICROBENCHMARK: 3 samples / block\n\nDouble image: separate 9.436 ms / fused 9.489 ms\nSingle: existing fused 28.223 ms / split 30.009 ms\nAll tested projection outputs match; no end-to-end claim.",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "x": 70,
+      "y": 620,
+      "width": 1120,
+      "height": 70,
+      "text": "Attention, norm, RoPE, MLP activation and final outputs remain to test.\nDouble-block fusion not deployed; no measurable projection win.",
+      "originalText": "Attention, norm, RoPE, MLP activation and final outputs remain to test.\nDouble-block fusion not deployed; no measurable projection win.",
+      "fontSize": 17,
+      "fontFamily": 3,
+      "strokeColor": "#b91c1c"
+    }
+  ]
+}

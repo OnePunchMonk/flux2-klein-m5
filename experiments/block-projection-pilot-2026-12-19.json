@@ -1,0 +1,767 @@
+{
+  "note": "Synthetic inputs, real saved Q4 checkpoint, per-projection compiled microbenchmarks, not end-to-end. Each per-block target-shape measurement has 3 samples; system conditions not controlled.",
+  "singles": [
+    {
+      "block": 0,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.908582997042686,
+        28.096374997403473,
+        27.9983340005856
+      ],
+      "split_ms": [
+        31.4034589973744,
+        29.83704098733142,
+        29.922374989837408
+      ],
+      "fused_median_ms": 27.9983340005856,
+      "split_median_ms": 29.922374989837408,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 1,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.877457992872223,
+        27.881375019205734,
+        27.874874998815358
+      ],
+      "split_ms": [
+        29.690416995435953,
+        29.980874998727813,
+        29.441249993396923
+      ],
+      "fused_median_ms": 27.877457992872223,
+      "split_median_ms": 29.690416995435953,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 2,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.29645900055766,
+        28.29908300191164,
+        29.030959005467594
+      ],
+      "split_ms": [
+        29.70279101282358,
+        29.971790994750336,
+        30.83033298025839
+      ],
+      "fused_median_ms": 28.29908300191164,
+      "split_median_ms": 29.971790994750336,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 3,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.626499988604337,
+        28.75587498419918,
+        28.464041999541223
+      ],
+      "split_ms": [
+        30.179332999978215,
+        30.436708009801805,
+        30.440792004810646
+      ],
+      "fused_median_ms": 28.626499988604337,
+      "split_median_ms": 30.436708009801805,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 4,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.09162499033846,
+        28.09670800343156,
+        28.536625002743676
+      ],
+      "split_ms": [
+        30.159750021994114,
+        29.75733400671743,
+        30.15195799525827
+      ],
+      "fused_median_ms": 28.09670800343156,
+      "split_median_ms": 30.15195799525827,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 5,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.596541000297293,
+        28.48787500988692,
+        27.787708007963374
+      ],
+      "split_ms": [
+        30.30816701357253,
+        30.19800002221018,
+        29.94679199764505
+      ],
+      "fused_median_ms": 28.48787500988692,
+      "split_median_ms": 30.19800002221018,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 6,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.794791996711865,
+        27.80920802615583,
+        27.784834004705772
+      ],
+      "split_ms": [
+        29.59970899973996,
+        29.648249997990206,
+        29.46658298606053
+      ],
+      "fused_median_ms": 27.794791996711865,
+      "split_median_ms": 29.59970899973996,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 7,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.77995800715871,
+        27.93537499383092,
+        27.879375003976747
+      ],
+      "split_ms": [
+        29.648916999576613,
+        29.669375013327226,
+        29.54195800703019
+      ],
+      "fused_median_ms": 27.879375003976747,
+      "split_median_ms": 29.648916999576613,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 8,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.870166988577694,
+        27.88416700786911,
+        27.8525419998914
+      ],
+      "split_ms": [
+        29.534000001149252,
+        29.62666700477712,
+        29.580583999631926
+      ],
+      "fused_median_ms": 27.870166988577694,
+      "split_median_ms": 29.580583999631926,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 9,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.997875004075468,
+        27.831707993755117,
+        27.850333019159734
+      ],
+      "split_ms": [
+        29.92637499119155,
+        29.62299998034723,
+        29.900458001066
+      ],
+      "fused_median_ms": 27.850333019159734,
+      "split_median_ms": 29.900458001066,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 10,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.354041976854205,
+        28.109459002735093,
+        27.80166600132361
+      ],
+      "split_ms": [
+        29.62004198343493,
+        29.481292003765702,
+        29.639042011694983
+      ],
+      "fused_median_ms": 28.109459002735093,
+      "split_median_ms": 29.62004198343493,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 11,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        27.988582995021716,
+        28.4599170263391,
+        28.073209017748013
+      ],
+      "split_ms": [
+        29.614375001983717,
+        30.060541001148522,
+        30.007499997736886
+      ],
+      "fused_median_ms": 28.073209017748013,
+      "split_median_ms": 30.007499997736886,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 12,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.124290984123945,
+        28.540957981022075,
+        28.304874984314665
+      ],
+      "split_ms": [
+        29.835082998033613,
+        30.011082999408245,
+        30.114541994407773
+      ],
+      "fused_median_ms": 28.304874984314665,
+      "split_median_ms": 30.011082999408245,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 13,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.543207998154685,
+        28.494250000221655,
+        28.577332996064797
+      ],
+      "split_ms": [
+        30.14416599762626,
+        30.31724999891594,
+        30.171124992193654
+      ],
+      "fused_median_ms": 28.543207998154685,
+      "split_median_ms": 30.171124992193654,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 14,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.38587498990819,
+        28.36920801200904,
+        28.375416004564613
+      ],
+      "split_ms": [
+        30.768374999752268,
+        30.211249977583066,
+        30.582165985833853
+      ],
+      "fused_median_ms": 28.375416004564613,
+      "split_median_ms": 30.582165985833853,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 15,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.714582993416116,
+        28.47579200170003,
+        28.749125020112842
+      ],
+      "split_ms": [
+        30.234625010052696,
+        30.805415997747332,
+        30.817666003713384
+      ],
+      "fused_median_ms": 28.714582993416116,
+      "split_median_ms": 30.805415997747332,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 16,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.47591700265184,
+        28.61174999270588,
+        28.39962497819215
+      ],
+      "split_ms": [
+        30.61987500404939,
+        30.424833996221423,
+        30.56741601903923
+      ],
+      "fused_median_ms": 28.47591700265184,
+      "split_median_ms": 30.56741601903923,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 17,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.43437500996515,
+        28.2299590180628,
+        28.831458010245115
+      ],
+      "split_ms": [
+        29.893625003751367,
+        30.232207995140925,
+        29.932500008726493
+      ],
+      "fused_median_ms": 28.43437500996515,
+      "split_median_ms": 29.932500008726493,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 18,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.858792007667944,
+        28.57924997806549,
+        28.845833003288135
+      ],
+      "split_ms": [
+        30.249083996750414,
+        30.456000007689,
+        30.19520899397321
+      ],
+      "fused_median_ms": 28.845833003288135,
+      "split_median_ms": 30.249083996750414,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    },
+    {
+      "block": 19,
+      "seq": 4144,
+      "reps": 3,
+      "max_abs": 0.0,
+      "fused_ms": [
+        28.147708013420925,
+        27.903999987756833,
+        28.809457988245413
+      ],
+      "split_ms": [
+        29.84849998028949,
+        30.550082999980077,
+        30.468624987406656
+      ],
+      "fused_median_ms": 28.147708013420925,
+      "split_median_ms": 30.468624987406656,
+      "peak_mlx_bytes": 1448116240,
+      "note": "Synthetic input, saved checkpoint Q4 weights; not full block timing."
+    }
+  ],
+  "doubles": [
+    {
+      "block": 0,
+      "stream": "image",
+      "seq": 4096,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 9.441249974770471,
+      "fused_ms_median": 9.487500006798655,
+      "separate_ms": [
+        10.75420799315907,
+        9.322500001871958,
+        9.441249974770471
+      ],
+      "fused_ms": [
+        11.145917000249028,
+        9.311832982348278,
+        9.487500006798655
+      ],
+      "peak_mlx_bytes": 333840400,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 0,
+      "stream": "text",
+      "seq": 512,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 1.4191250083968043,
+      "fused_ms_median": 2.077874989481643,
+      "separate_ms": [
+        1.5508339856751263,
+        1.3256249949336052,
+        1.4191250083968043
+      ],
+      "fused_ms": [
+        2.1512920211534947,
+        2.077874989481643,
+        1.3216249935794622
+      ],
+      "peak_mlx_bytes": 69599248,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 1,
+      "stream": "image",
+      "seq": 4096,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 9.435791987925768,
+      "fused_ms_median": 9.48858298943378,
+      "separate_ms": [
+        10.918790998402983,
+        9.435791987925768,
+        9.419333975529298
+      ],
+      "fused_ms": [
+        11.196207982720807,
+        9.381125011714175,
+        9.48858298943378
+      ],
+      "peak_mlx_bytes": 333840400,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 1,
+      "stream": "text",
+      "seq": 512,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 1.3779160217382014,
+      "fused_ms_median": 1.385999988997355,
+      "separate_ms": [
+        1.9120830111205578,
+        1.3506250106729567,
+        1.3779160217382014
+      ],
+      "fused_ms": [
+        1.520624995464459,
+        1.3244169822428375,
+        1.385999988997355
+      ],
+      "peak_mlx_bytes": 69599248,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 2,
+      "stream": "image",
+      "seq": 4096,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 9.507707989541814,
+      "fused_ms_median": 9.55725001404062,
+      "separate_ms": [
+        10.965416993713006,
+        9.507707989541814,
+        9.452667000005022
+      ],
+      "fused_ms": [
+        11.48400001693517,
+        9.55725001404062,
+        9.473000012803823
+      ],
+      "peak_mlx_bytes": 333840400,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 2,
+      "stream": "text",
+      "seq": 512,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 1.3192080077715218,
+      "fused_ms_median": 1.3791670207865536,
+      "separate_ms": [
+        1.5195420128293335,
+        1.3192080077715218,
+        1.3008330133743584
+      ],
+      "fused_ms": [
+        1.5295409830287099,
+        1.3791670207865536,
+        1.3245420122984797
+      ],
+      "peak_mlx_bytes": 69599248,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 3,
+      "stream": "image",
+      "seq": 4096,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 9.382667019963264,
+      "fused_ms_median": 9.512541990261525,
+      "separate_ms": [
+        10.88266700389795,
+        9.382667019963264,
+        9.381209005368873
+      ],
+      "fused_ms": [
+        11.209666990907863,
+        9.512541990261525,
+        9.405707998666912
+      ],
+      "peak_mlx_bytes": 333840400,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 3,
+      "stream": "text",
+      "seq": 512,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 1.3842500047758222,
+      "fused_ms_median": 1.5350830217357725,
+      "separate_ms": [
+        1.5214169980026782,
+        1.362709008390084,
+        1.3842500047758222
+      ],
+      "fused_ms": [
+        1.5350830217357725,
+        2.164207980968058,
+        1.3754169922322035
+      ],
+      "peak_mlx_bytes": 69599248,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 4,
+      "stream": "image",
+      "seq": 4096,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 9.376667003380135,
+      "fused_ms_median": 9.32883398490958,
+      "separate_ms": [
+        10.660500003723428,
+        9.376667003380135,
+        9.33308299863711
+      ],
+      "fused_ms": [
+        10.895832994719967,
+        9.32883398490958,
+        9.309291985118762
+      ],
+      "peak_mlx_bytes": 333840400,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    },
+    {
+      "block": 4,
+      "stream": "text",
+      "seq": 512,
+      "dtype": "bfloat16",
+      "bits": 4,
+      "group_size": 64,
+      "errors": [
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        },
+        {
+          "max_abs": 0.0,
+          "mean_abs": 0.0
+        }
+      ],
+      "separate_ms_median": 1.3287090114317834,
+      "fused_ms_median": 1.3314159878063947,
+      "separate_ms": [
+        1.568666979437694,
+        1.3267500034999102,
+        1.3287090114317834
+      ],
+      "fused_ms": [
+        1.5211249992717057,
+        1.319374976446852,
+        1.3314159878063947
+      ],
+      "peak_mlx_bytes": 69599248,
+      "note": "Real checkpoint weights, synthetic inputs, compiled functions; not full-model timing."
+    }
+  ]
+}
