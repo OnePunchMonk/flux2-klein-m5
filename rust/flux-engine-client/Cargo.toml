@@ -1,0 +1,9 @@
+[package]
+name = "flux-engine-client"
+version = "0.1.0"
+edition = "2021"
+description = "Experimental Rust client for a local Python MLX FLUX.2 Klein worker"
+publish = false
+
+[dependencies]
+serde_json = "1"

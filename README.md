@@ -78,3 +78,28 @@ echo '{"prompt":"A ceramic fox", "seed":42, "output":"fox.png"}' | HF_HUB_OFFLIN
 ```
 
 Set `--cache-mb 0` to disable caching. Keep the process alive to submit additional JSON lines. The adapter retains model components and can use substantially more memory than single-request `--low-ram`; see [measurements and limitations](experiments/RESULTS.md).
+
+## Rust client and local Q4 checkpoints
+
+The experimental Rust crate [`rust/flux-engine-client`](rust/flux-engine-client) starts the Python `flux_engine` worker and exchanges JSONL. It is **not** a native Rust MLX runtime; it currently supports only this Klein 4B adapter. Install the Python worker in a Python 3.12 environment, with the official model weights available, then:
+
+```sh
+.venv312/bin/pip install -e .
+cargo test --offline --manifest-path rust/flux-engine-client/Cargo.toml
+FLUX_ENGINE_PYTHON="$PWD/.venv312/bin/python" HF_HUB_OFFLINE=1 \
+  cargo run --offline --manifest-path rust/flux-engine-client/Cargo.toml --example generate -- output.png
+```
+
+The example uses on-load Q4. To prepare and load an mflux-compatible saved Q4 model instead:
+
+```sh
+HF_HUB_OFFLINE=1 .venv312/bin/mflux-save --model flux2-klein-4b --quantize 4 \
+  --path experiments/results/quantized/klein4b-q4
+FLUX_ENGINE_PYTHON="$PWD/.venv312/bin/python" \
+  FLUX_ENGINE_MODEL_PATH="$PWD/experiments/results/quantized/klein4b-q4" HF_HUB_OFFLINE=1 \
+  cargo run --offline --manifest-path rust/flux-engine-client/Cargo.toml --example generate -- output.png
+```
+
+The saved checkpoint takes multiple gigabytes and is not included in this repository. Paths are local; use your existing Hugging Face authentication and accept any applicable model terms when acquiring weights. See [Q4 pilot results](experiments/RESULTS.md) and the [Neon review](docs/neon-review.md). The Python worker also exposes `--quantize` for on-load quantization and `--model-path` for saved mflux-compatible checkpoints; other quantization formats have not been verified.
+
+The client is a sequential prototype. `Client::spawn` starts a process but does not wait for model readiness; `request` blocks without a timeout, and `shutdown` waits for the worker to exit. It has no model registry, network API, production concurrency, or crash recovery yet.

@@ -7,6 +7,8 @@
 
 4. **[Resident prompt-cache LLD](04-resident-cache.png)** ([editable](04-resident-cache.excalidraw)) shows the experimental resident engine, bounded prompt cache, one 1024px pair and validation limits.
 
+5. **[Rust + MLX worker LLD](05-rust-mlx.png)** ([editable](05-rust-mlx.excalidraw)) shows the experimental client, worker, and quantized checkpoint paths.
+
 PNG previews were rendered with a local fallback after the skill renderer could not load its external module; they were visually inspected.
 
 Open an `.excalidraw` file in Excalidraw to edit. Solid arrows show the request/data flow. Stage releases must wait for outstanding GPU work, and a Python reference disappearing alone does not prove that physical memory was reclaimed.

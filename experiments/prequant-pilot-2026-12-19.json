@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "mode": "on_load",
+      "wall_seconds": 10.902,
+      "generation_seconds": 9.724,
+      "peak_mlx_bytes": 10915351380,
+      "peak_footprint_bytes": 12225158848,
+      "quantization_bits": 4,
+      "swap_before": "total = 4096.00M  used = 2965.44M  free = 1130.56M  (encrypted)",
+      "swap_after": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)"
+    },
+    {
+      "mode": "prequant",
+      "wall_seconds": 10.066,
+      "generation_seconds": 8.49,
+      "peak_mlx_bytes": 5388532564,
+      "peak_footprint_bytes": 6645715240,
+      "quantization_bits": 4,
+      "swap_before": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)",
+      "swap_after": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)"
+    },
+    {
+      "mode": "prequant",
+      "wall_seconds": 9.835,
+      "generation_seconds": 8.664,
+      "peak_mlx_bytes": 5388528468,
+      "peak_footprint_bytes": 6638244520,
+      "quantization_bits": 4,
+      "swap_before": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)",
+      "swap_after": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)"
+    },
+    {
+      "mode": "on_load",
+      "wall_seconds": 11.522,
+      "generation_seconds": 10.363,
+      "peak_mlx_bytes": 10943666004,
+      "peak_footprint_bytes": 12215246408,
+      "quantization_bits": 4,
+      "swap_before": "total = 4096.00M  used = 3111.06M  free = 984.94M  (encrypted)",
+      "swap_after": "total = 4096.00M  used = 3756.25M  free = 339.75M  (encrypted)"
+    }
+  ],
+  "identical_rgb": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "checkpoint": "local mflux Q4 conversion of official FLUX.2 Klein 4B e7b7dc27f91deacad38e78976d1f2b499d76a294",
+  "resolution": [
+    1024,
+    1024
+  ],
+  "seed": 42,
+  "steps": 4,
+  "note": "Fresh-process ABBA order; one prompt; two runs per mode; wall includes launch, load, generation and save; swap is system-wide."
+}

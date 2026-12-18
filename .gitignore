@@ -9,3 +9,6 @@ __pycache__/
 /baseline*.metadata.json
 
 /experiments/results/
+
+/rust/*/target/
+*.egg-info/

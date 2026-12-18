@@ -19,8 +19,8 @@ def _arrays(value):
             yield from _arrays(item)
 
 class _CachedKlein(Flux2Klein):
-    def __init__(self, cache_bytes):
-        super().__init__()
+    def __init__(self, cache_bytes, quantize=None, model_path=None):
+        super().__init__(quantize=quantize, model_path=model_path)
         # Each cache is owned by one immutable model instance; it cannot be reused
         # across checkpoints, encoders, quantization modes, or adapter changes.
         self._prompt_cache = BoundedCache(cache_bytes, max_entries=16)
@@ -41,9 +41,11 @@ class _CachedKlein(Flux2Klein):
 
 class KleinEngine:
     """One fixed BF16 Klein model; sequential requests, exact-prompt cache only."""
-    def __init__(self, *, cache_bytes=64_000_000):
+    def __init__(self, *, cache_bytes=64_000_000, quantize=None, model_path=None):
+        if quantize not in (None, 3, 4, 5, 6, 8):
+            raise ValueError('quantize must be 3, 4, 5, 6 or 8')
         self._lock = threading.Lock()
-        self.model = _CachedKlein(cache_bytes)
+        self.model = _CachedKlein(cache_bytes, quantize=quantize, model_path=model_path)
         # This is a resident mode, not the single-request mflux --low-ram policy.
         self.model.callbacks.register(MemorySaver(
             model=self.model, keep_transformer=True, keep_text_encoder=True,
@@ -65,5 +67,6 @@ class KleinEngine:
             image.save(path=str(path))
             return {'output': str(path), 'generation_seconds': generation_seconds,
                     'cache_hit': self.model._last_cache_hit,
+                    'quantization_bits': self.model.bits,
                     'cache': self.model._prompt_cache.stats(),
                     'peak_mlx_bytes': mx.get_peak_memory()}

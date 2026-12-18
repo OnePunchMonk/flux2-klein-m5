@@ -45,3 +45,21 @@ For the four matching cache-hit positions, medians were 10.26 s off and 9.09 s o
 A separate two-prompt, one-seed-per-prompt pilot tested hoisting the text context projection outside the compiled denoising graph, with prompt cache disabled in both arms. Off times were 9.728 and 9.561 s; hoisted times 9.634 and 10.012 s. Both paired images matched exactly, but no consistent win was observed. The experimental change was removed. An earlier attempt to evaluate a projection inside `mx.compile` failed because MLX disallows `mx.eval` inside transformed functions; the tested version moved it outside the compiled graph. This is not a comprehensive projection performance study.
 
 Reproduce the cache comparison with `.venv312/bin/python experiments/resident_suite.py`. The removed projection candidate cannot be rerun without reimplementing it. Curated records: `resident-suite-2026-12-17.json`. Raw images and system samples remain local in `experiments/results/resident-suite/` and are not committed.
+
+## Saved Q4 vs on-load Q4: 19 Dec 2026
+
+The official cached Klein 4B model was converted locally with mflux 0.24.0 `mflux-save -q 4`. Saved checkpoint occupied **4.3 GiB** on disk. The Rust client was exercised end-to-end at 512px using both the saved checkpoint and on-load quantization; its outputs had identical RGB pixels. This compares two ways of loading the same Q4 quantization, not Q4 against BF16.
+
+At 1024px, fresh-process runs in ABBA order (on-load, saved, saved, on-load), prompt fox/seed 42, 4 steps, resident adapter with prompt cache disabled:
+
+| | On-load Q4 (2 runs) | Saved Q4 (2 runs) |
+|---|---|---|
+| Whole process wall (s) | 10.902, 11.522 | 10.066, 9.835 |
+| Generation only (s) | 9.724, 10.363 | 8.490, 8.664 |
+| Peak MLX reported (GB) | 10.92, 10.94 | 5.39, 5.39 |
+| Peak process footprint (GB) | 12.23, 12.22 | 6.65, 6.64 |
+| RGB outputs | identical across all four runs | identical across all four runs |
+
+System-wide swap used rose about 146 MB and 645 MB across the two on-load runs; it did not change during the two saved-Q4 runs. These are global measurements and do not prove causation. These are two samples per arm, one prompt, and are not enough for a stable latency claim. In this experiment saved Q4 cut measured allocation/footprint and avoided loading-time conversion. It does not prove Q4 is lossless against BF16; the earlier BF16/Q4 comparison showed substantial pixel changes. Hardware, thermal state and load also matter.
+
+Reproduce after creating the local checkpoint using the commands in the project README: `.venv312/bin/python experiments/prequant_compare.py`. The checkpoint and generated images remain local and are gitignored; summary is in `prequant-pilot-2026-12-19.json`.

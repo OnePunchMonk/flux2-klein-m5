@@ -7,9 +7,11 @@ from .engine import KleinEngine
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache-mb', type=int, default=64)
+    parser.add_argument('--quantize', type=int, choices=[3,4,5,6,8], default=None, help='mflux weight quantization on load')
+    parser.add_argument('--model-path', default=None, help='local mflux-compatible checkpoint or saved model path')
     args = parser.parse_args()
     if args.cache_mb < 0: parser.error('--cache-mb must be nonnegative')
-    engine = KleinEngine(cache_bytes=args.cache_mb * 1_000_000)
+    engine = KleinEngine(cache_bytes=args.cache_mb * 1_000_000, quantize=args.quantize, model_path=args.model_path)
     for line in sys.stdin:
         try:
             data = json.loads(line)
