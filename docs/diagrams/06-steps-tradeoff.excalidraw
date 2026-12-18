@@ -1,0 +1,200 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {},
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 60,
+      "y": 35,
+      "width": 1110,
+      "height": 40,
+      "text": "LLD | FLUX.2 Klein 4 vs 3 denoising steps",
+      "originalText": "LLD | FLUX.2 Klein 4 vs 3 denoising steps",
+      "fontSize": 30,
+      "fontFamily": 3,
+      "strokeColor": "#1e40af"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 60,
+      "y": 85,
+      "width": 1100,
+      "height": 25,
+      "text": "Saved Q4, 1024px; two prompts; 42 / 43 / 42 seeds",
+      "originalText": "Saved Q4, 1024px; two prompts; 42 / 43 / 42 seeds",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#64748b"
+    },
+    {
+      "id": "p",
+      "type": "ellipse",
+      "x": 75,
+      "y": 180,
+      "width": 210,
+      "height": 95,
+      "strokeColor": "#c2410c",
+      "backgroundColor": "#fed7aa",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "pt",
+      "type": "text",
+      "x": 100,
+      "y": 205,
+      "width": 185,
+      "height": 60,
+      "text": "prompt + seed\nsteps = 3 or 4",
+      "originalText": "prompt + seed\nsteps = 3 or 4",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "cache",
+      "type": "rectangle",
+      "x": 380,
+      "y": 150,
+      "width": 330,
+      "height": 150,
+      "strokeColor": "#6d28d9",
+      "backgroundColor": "#ddd6fe",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "ct",
+      "type": "text",
+      "x": 400,
+      "y": 170,
+      "width": 290,
+      "height": 120,
+      "text": "mflux scheduler\ncondition via Qwen\n4-step default\n3-step experimental\nprompt cache disabled",
+      "originalText": "mflux scheduler\ncondition via Qwen\n4-step default\n3-step experimental\nprompt cache disabled",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "dit",
+      "type": "rectangle",
+      "x": 805,
+      "y": 150,
+      "width": 360,
+      "height": 150,
+      "strokeColor": "#1e3a5f",
+      "backgroundColor": "#93c5fd",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "dt",
+      "type": "text",
+      "x": 825,
+      "y": 170,
+      "width": 320,
+      "height": 120,
+      "text": "resident Q4 DiT\n3 or 4 evaluations\nVAE -> PNG\nretain-cache flag off\nno custom kernel active",
+      "originalText": "resident Q4 DiT\n3 or 4 evaluations\nVAE -> PNG\nretain-cache flag off\nno custom kernel active",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "x": 290,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a2",
+      "type": "arrow",
+      "x": 715,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "line",
+      "type": "line",
+      "x": 65,
+      "y": 385,
+      "width": 1090,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1090,
+          0
+        ]
+      ],
+      "strokeColor": "#64748b",
+      "strokeWidth": 2
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "x": 70,
+      "y": 415,
+      "width": 1050,
+      "height": 150,
+      "text": "SIX REQUESTS PER ARM: fixed 4-step then 3-step order\n\n4-step median: 9.122 s    3-step median: 7.502 s\nPeak MLX: 5.486 GB in both; global swap unchanged\nImages differ; PSNR range 16.70 - 24.51 dB",
+      "originalText": "SIX REQUESTS PER ARM: fixed 4-step then 3-step order\n\n4-step median: 9.122 s    3-step median: 7.502 s\nPeak MLX: 5.486 GB in both; global swap unchanged\nImages differ; PSNR range 16.70 - 24.51 dB",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "x": 70,
+      "y": 620,
+      "width": 1120,
+      "height": 70,
+      "text": "Lossy: paper-boat shape changed. Pixel PSNR is not a quality score.\nNo LPIPS, OCR or blinded review; default remains 4 steps.",
+      "originalText": "Lossy: paper-boat shape changed. Pixel PSNR is not a quality score.\nNo LPIPS, OCR or blinded review; default remains 4 steps.",
+      "fontSize": 17,
+      "fontFamily": 3,
+      "strokeColor": "#b91c1c"
+    }
+  ]
+}

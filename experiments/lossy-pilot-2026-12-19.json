@@ -1,0 +1,194 @@
+{
+  "allocator": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "note": "Two prompts, three paired requests each; prompt cache disabled; fixed arm ordering.",
+    "arms": [
+      {
+        "arm": "off",
+        "seconds": [
+          8.496,
+          8.492,
+          8.467,
+          8.487,
+          8.604,
+          8.989
+        ],
+        "peak_mlx_bytes": 5486284734,
+        "peak_footprint_bytes": 6763811064,
+        "swap_before": "total = 4096.00M  used = 3700.25M  free = 395.75M  (encrypted)",
+        "swap_after": "total = 4096.00M  used = 3700.25M  free = 395.75M  (encrypted)",
+        "pageouts_before": 301660,
+        "pageouts_after": 301915
+      },
+      {
+        "arm": "on",
+        "seconds": [
+          9.009,
+          9.299,
+          9.32,
+          9.379,
+          9.362,
+          9.602
+        ],
+        "peak_mlx_bytes": 5486284842,
+        "peak_footprint_bytes": 6761468704,
+        "swap_before": "total = 4096.00M  used = 3700.25M  free = 395.75M  (encrypted)",
+        "swap_after": "total = 4096.00M  used = 3668.19M  free = 427.81M  (encrypted)",
+        "pageouts_before": 301915,
+        "pageouts_after": 302266
+      }
+    ],
+    "rgb_parity": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "pixel_diagnostics": null
+  },
+  "steps": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "note": "Two prompts, seeds 42/43/42; no prompt cache, 4 then 3 steps. Pixel metrics are not perceptual quality.",
+    "arms": [
+      {
+        "arm": "off",
+        "seconds": [
+          8.698,
+          8.83,
+          8.992,
+          9.251,
+          9.476,
+          9.565
+        ],
+        "peak_mlx_bytes": 5486288830,
+        "peak_footprint_bytes": 6773444952,
+        "swap_before": "total = 4096.00M  used = 3652.19M  free = 443.81M  (encrypted)",
+        "swap_after": "total = 4096.00M  used = 3652.19M  free = 443.81M  (encrypted)",
+        "pageouts_before": 302266,
+        "pageouts_after": 302562
+      },
+      {
+        "arm": "on",
+        "seconds": [
+          7.526,
+          7.503,
+          7.494,
+          7.498,
+          7.63,
+          7.5
+        ],
+        "peak_mlx_bytes": 5486284718,
+        "peak_footprint_bytes": 6762763040,
+        "swap_before": "total = 4096.00M  used = 3652.19M  free = 443.81M  (encrypted)",
+        "swap_after": "total = 4096.00M  used = 3652.19M  free = 443.81M  (encrypted)",
+        "pageouts_before": 302562,
+        "pageouts_after": 302777
+      }
+    ],
+    "rgb_parity": null,
+    "pixel_diagnostics": [
+      {
+        "case": 0,
+        "psnr_db": 21.91036517300221,
+        "rmse": 20.465479372525472,
+        "identical": false
+      },
+      {
+        "case": 1,
+        "psnr_db": 24.507699871197378,
+        "rmse": 15.175925534224017,
+        "identical": false
+      },
+      {
+        "case": 2,
+        "psnr_db": 21.91036517300221,
+        "rmse": 20.465479372525472,
+        "identical": false
+      },
+      {
+        "case": 3,
+        "psnr_db": 16.701491713258463,
+        "rmse": 37.27911508975233,
+        "identical": false
+      },
+      {
+        "case": 4,
+        "psnr_db": 19.83270339835512,
+        "rmse": 25.995909148950123,
+        "identical": false
+      },
+      {
+        "case": 5,
+        "psnr_db": 16.701491713258463,
+        "rmse": 37.27911508975233,
+        "identical": false
+      }
+    ]
+  },
+  "q4_vs_bf16_pixel_diagnostics": {
+    "pairs": [
+      {
+        "prompt_index": 0,
+        "seed": 42,
+        "iteration": 0,
+        "rmse": 33.38513166967539,
+        "psnr_db": 17.65974174040683,
+        "max_abs_8bit": 250.0
+      },
+      {
+        "prompt_index": 0,
+        "seed": 43,
+        "iteration": 1,
+        "rmse": 37.83264733139306,
+        "psnr_db": 16.573468968291266,
+        "max_abs_8bit": 250.0
+      },
+      {
+        "prompt_index": 0,
+        "seed": 42,
+        "iteration": 2,
+        "rmse": 33.38513166967539,
+        "psnr_db": 17.65974174040683,
+        "max_abs_8bit": 250.0
+      },
+      {
+        "prompt_index": 1,
+        "seed": 42,
+        "iteration": 0,
+        "rmse": 58.94690034723518,
+        "psnr_db": 12.7215841452424,
+        "max_abs_8bit": 251.0
+      },
+      {
+        "prompt_index": 1,
+        "seed": 43,
+        "iteration": 1,
+        "rmse": 40.49628195944737,
+        "psnr_db": 15.98250057580237,
+        "max_abs_8bit": 231.0
+      },
+      {
+        "prompt_index": 1,
+        "seed": 42,
+        "iteration": 2,
+        "rmse": 58.94690034723518,
+        "psnr_db": 12.7215841452424,
+        "max_abs_8bit": 251.0
+      }
+    ],
+    "note": "Pixel differences are not perceptual quality or prompt adherence."
+  },
+  "mixed_request_parity": {
+    "4_steps_matches_separate": true,
+    "3_steps_matches_separate": true,
+    "second_prompt_cache_hit": true
+  }
+}

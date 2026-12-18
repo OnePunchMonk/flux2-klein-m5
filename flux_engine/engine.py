@@ -39,34 +39,45 @@ class _CachedKlein(Flux2Klein):
             key, build, lambda x: sum(a.nbytes for a in _arrays(x)))
         return value
 
+class _ResidentMemorySaver(MemorySaver):
+    """Experimental: retain the bounded allocator cache after each request."""
+    def call_after_loop(self, seed, prompt, latents, config):
+        self.peak_memory = mx.get_peak_memory()
+
 class KleinEngine:
     """One fixed BF16 Klein model; sequential requests, exact-prompt cache only."""
-    def __init__(self, *, cache_bytes=64_000_000, quantize=None, model_path=None):
+    def __init__(self, *, cache_bytes=64_000_000, quantize=None, model_path=None, retain_mlx_cache=False):
         if quantize not in (None, 3, 4, 5, 6, 8):
             raise ValueError('quantize must be 3, 4, 5, 6 or 8')
         self._lock = threading.Lock()
+        self._retain_mlx_cache = retain_mlx_cache
         self.model = _CachedKlein(cache_bytes, quantize=quantize, model_path=model_path)
         # This is a resident mode, not the single-request mflux --low-ram policy.
-        self.model.callbacks.register(MemorySaver(
+        saver = _ResidentMemorySaver if retain_mlx_cache else MemorySaver
+        self.model.callbacks.register(saver(
             model=self.model, keep_transformer=True, keep_text_encoder=True,
             cache_limit_bytes=1_000_000_000, num_seeds=2))
 
-    def generate(self, *, prompt, seed, output, width=1024, height=1024):
+    def generate(self, *, prompt, seed, output, width=1024, height=1024, steps=4):
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError('prompt must be non-empty')
         if not isinstance(seed, int) or isinstance(seed, bool):
             raise ValueError('seed must be an integer')
+        if not isinstance(steps, int) or isinstance(steps, bool) or steps not in (3, 4):
+            raise ValueError('steps must be 3 or 4')
         if any(not isinstance(n, int) or isinstance(n, bool) or n < 64 or n % 16 for n in (width, height)):
             raise ValueError('width and height must be multiples of 16 and at least 64')
         with self._lock:
             start = time.perf_counter()
             image = self.model.generate_image(seed=seed, prompt=prompt, width=width,
-                                              height=height, num_inference_steps=4, guidance=1.0)
+                                              height=height, num_inference_steps=steps, guidance=1.0)
             generation_seconds = time.perf_counter() - start
             path = Path(output)
             image.save(path=str(path))
             return {'output': str(path), 'generation_seconds': generation_seconds,
                     'cache_hit': self.model._last_cache_hit,
+                    'steps': steps,
                     'quantization_bits': self.model.bits,
+                    'retain_mlx_cache': self._retain_mlx_cache,
                     'cache': self.model._prompt_cache.stats(),
                     'peak_mlx_bytes': mx.get_peak_memory()}

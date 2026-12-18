@@ -20,3 +20,9 @@ On 2026-12-19, `agy --model gemini-4-neon-high --mode plan` was given a bounded,
 ## Decision for this project
 
 Keep FLUX.2 Klein 4B as the first target. The new Rust crate is a **client for a Python MLX worker**, not a native MLX runtime. It can use the existing mflux on-load quantizer or a locally saved mflux-compatible quantized checkpoint. Explicitly benchmark staged lifetimes and saved weights before claiming performance gains. Additional architectures require their own model adapters, checkpoint formats and quality gates; they are not implemented by this crate.
+
+## Follow-up: bounded lossy changes accepted
+
+The user clarified that slight, measured quality loss is acceptable. A second AGY Neon High call (same scoped, no-tools approach) ranked: (1) a 4-to-3-step experiment on distilled Klein, (2) selective mixed precision, (3) early-step spatial/token reduction, and (4) a model-compatible distilled decoder or encoder pruning if profiling supports it. It suggested deferring temporal cache/step skipping for multi-step models, because adjacent states in a four-step distilled schedule can differ substantially. It proposed multi-prompt, multi-seed latency and quality comparison, task-specific checks (especially text and faces), and blinded image review.
+
+These are hypotheses, not validated results or rankings. A three-step mflux schedule is not a retuned or retrained model, and dropping a distilled step can degrade quality. Mixed precision needs checkpoint-format-aware conversion and calibration. LPIPS, CLIP/DINO and OCR are complementary diagnostics, not ground truth. Neon described DiT as bandwidth-bound in this follow-up, contradicting its earlier compute-bound claim; no bottleneck should be asserted without measured kernel traces. Its suggested zero global swap and 15% visual-review thresholds are not universal guarantees; system-wide swap includes unrelated workloads and a threshold must be set for a particular use case.

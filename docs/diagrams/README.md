@@ -9,6 +9,8 @@
 
 5. **[Rust + MLX worker LLD](05-rust-mlx.png)** ([editable](05-rust-mlx.excalidraw)) shows the experimental client, worker, and quantized checkpoint paths.
 
+6. **[3-step trade-off LLD](06-steps-tradeoff.png)** ([editable](06-steps-tradeoff.excalidraw)) shows the experimental schedule and its limited Q4 pilot.
+
 PNG previews were rendered with a local fallback after the skill renderer could not load its external module; they were visually inspected.
 
 Open an `.excalidraw` file in Excalidraw to edit. Solid arrows show the request/data flow. Stage releases must wait for outstanding GPU work, and a Python reference disappearing alone does not prove that physical memory was reclaimed.
