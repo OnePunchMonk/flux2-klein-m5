@@ -105,3 +105,5 @@ The saved checkpoint takes multiple gigabytes and is not included in this reposi
 The client is a sequential prototype. `Client::spawn` starts a process but does not wait for model readiness; `request` blocks without a timeout, and `shutdown` waits for the worker to exit. It has no model registry, network API, production concurrency, or crash recovery yet.
 
 For FLUX.2 Klein, JSONL requests default to the model's 4-step path. An explicit `"steps":3` selects an **experimental lossy** 3-step schedule; the model has not been retrained for it and quality has not been validated across tasks. The optional `--retain-mlx-cache` flag reproduces an allocator experiment that was slower in our pilot; it is off by default. See the [paired results](experiments/RESULTS.md).
+
+[Neon component-by-component review and Q4 QKV audit](docs/neon-layer-review.md) records six separate reviews, source-checked existing fusion, and a bounded next experiment.
