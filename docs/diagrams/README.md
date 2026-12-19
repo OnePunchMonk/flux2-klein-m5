@@ -13,6 +13,8 @@
 
 7. **[25-block projection audit](07-block-audit.png)** ([editable](07-block-audit.excalidraw)) summarizes the projection-only checks and measured limits.
 
+8. **[Attention and QK norm audit](08-stage-audit.png)** ([editable](08-stage-audit.excalidraw)) compares isolated stage results with the full-pipeline pilot.
+
 PNG previews were rendered with a local fallback after the skill renderer could not load its external module; they were visually inspected.
 
 Open an `.excalidraw` file in Excalidraw to edit. Solid arrows show the request/data flow. Stage releases must wait for outstanding GPU work, and a Python reference disappearing alone does not prove that physical memory was reclaimed.

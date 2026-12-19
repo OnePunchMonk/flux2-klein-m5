@@ -75,3 +75,11 @@ No 3-step image matched its 4-step pair pixel-for-pixel. Pair PSNR range was **1
 As a separate diagnostic, previously generated BF16 versus saved-Q4 four-step images for the same two prompts/seeds had PSNR **12.72–17.66 dB**. These differences include pixel/composition changes and neither PSNR nor pixel differences alone determine perceived quality or prompt adherence. Q4 versus BF16 must be evaluated independently from 3 versus 4 steps; losses can compound.
 
 Commands: `.venv312/bin/python experiments/allocator_suite.py`, `.venv312/bin/python experiments/steps_suite.py`, and `.venv312/bin/python experiments/quality_compare.py` (the latter requires both previous BF16 and saved-Q4 local images). Both suite scripts require the locally converted saved-Q4 checkpoint. Detailed local images/logs remain gitignored; summarized raw results are in `lossy-pilot-2026-12-19.json`.
+
+## Q4 attention, QK norm / RoPE and output projections
+
+Isolated synthetic 24-head, 4144-token BF16 attention: MLX SDPA median 10.620 ms versus the scalar online prototype 131.229 ms (3 calls); max absolute difference 0.000977. This is not a whole block benchmark and the prototype is not tiled FlashAttention.
+
+Across 20 real checkpoint single-block QK-norm weights, changing the norm input from FP32 to BF16 before RoPE reduced the median of block-level microbenchmark medians from 7.199 to 6.093 ms, with maximum synthetic Q/K element error 0.0625. In a fixed-order full-model Q4 test (1024px, 4 steps, two prompts × two seeds, prompt cache disabled), the baseline requests were 8.705/8.653/8.572/8.566 s (median 8.612), candidate 8.660/8.893/8.941/9.177 s (median 8.917). Four images changed, PSNR 30.81–42.13 dB; this is not an LPIPS or quality guarantee. System-wide swap was unchanged in each arm; pageouts increased 634 then 118, and cannot be attributed solely to the process. The candidate was removed from the serving engine. The fixed ordering and small sample do not prove a general slowdown, but do not justify deploying it.
+
+A separate approximate split output projection gave 13.256 vs 12.963 ms median of 20 block microbenchmark medians, with maximum element difference 0.125, synthetic inputs. No full model run was done and it is not integrated. Full details and limitations: `docs/stage-coverage.md`; curated raw records: `experiments/stage-pilot-2026-12-19.json`.

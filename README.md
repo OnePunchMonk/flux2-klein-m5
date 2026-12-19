@@ -109,3 +109,5 @@ For FLUX.2 Klein, JSONL requests default to the model's 4-step path. An explicit
 [Neon component-by-component review and Q4 QKV audit](docs/neon-layer-review.md) records six separate reviews, source-checked existing fusion, and a bounded next experiment.
 
 See the [25-block projection coverage](docs/blocks-coverage.md) for measured Q4 projection tests and remaining layer work.
+
+[Q4 stage coverage](docs/stage-coverage.md) records attention, single-block QK norm/RoPE and output-projection experiments and their limits.

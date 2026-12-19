@@ -1,0 +1,200 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {},
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 60,
+      "y": 35,
+      "width": 1110,
+      "height": 40,
+      "text": "LLD | Q4 attention and QK norm experiments",
+      "originalText": "LLD | Q4 attention and QK norm experiments",
+      "fontSize": 30,
+      "fontFamily": 3,
+      "strokeColor": "#1e40af"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 60,
+      "y": 85,
+      "width": 1100,
+      "height": 25,
+      "text": "Klein 4B, 4144-token synthetic tests and 1024px pipeline pilot",
+      "originalText": "Klein 4B, 4144-token synthetic tests and 1024px pipeline pilot",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#64748b"
+    },
+    {
+      "id": "p",
+      "type": "ellipse",
+      "x": 75,
+      "y": 180,
+      "width": 210,
+      "height": 95,
+      "strokeColor": "#c2410c",
+      "backgroundColor": "#fed7aa",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "pt",
+      "type": "text",
+      "x": 100,
+      "y": 205,
+      "width": 185,
+      "height": 60,
+      "text": "Q4 checkpoint\n20 single blocks",
+      "originalText": "Q4 checkpoint\n20 single blocks",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "cache",
+      "type": "rectangle",
+      "x": 380,
+      "y": 150,
+      "width": 330,
+      "height": 150,
+      "strokeColor": "#6d28d9",
+      "backgroundColor": "#ddd6fe",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "ct",
+      "type": "text",
+      "x": 400,
+      "y": 170,
+      "width": 290,
+      "height": 120,
+      "text": "QK norm + RoPE\nFP32 input vs BF16\n20 blocks tested\nsynthetic Q/K differ\nexperimental only",
+      "originalText": "QK norm + RoPE\nFP32 input vs BF16\n20 blocks tested\nsynthetic Q/K differ\nexperimental only",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "dit",
+      "type": "rectangle",
+      "x": 805,
+      "y": 150,
+      "width": 360,
+      "height": 150,
+      "strokeColor": "#1e3a5f",
+      "backgroundColor": "#93c5fd",
+      "fillStyle": "solid",
+      "strokeWidth": 2
+    },
+    {
+      "id": "dt",
+      "type": "text",
+      "x": 825,
+      "y": 170,
+      "width": 320,
+      "height": 120,
+      "text": "attention + output\nMLX SDPA reference\nscalar prototype slower\noutput-split approximate\nnot integrated",
+      "originalText": "attention + output\nMLX SDPA reference\nscalar prototype slower\noutput-split approximate\nnot integrated",
+      "fontSize": 16,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "x": 290,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "a2",
+      "type": "arrow",
+      "x": 715,
+      "y": 225,
+      "width": 85,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          85,
+          0
+        ]
+      ],
+      "strokeColor": "#1e3a5f",
+      "strokeWidth": 2,
+      "endArrowhead": "arrow"
+    },
+    {
+      "id": "line",
+      "type": "line",
+      "x": 65,
+      "y": 385,
+      "width": 1090,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1090,
+          0
+        ]
+      ],
+      "strokeColor": "#64748b",
+      "strokeWidth": 2
+    },
+    {
+      "id": "evidence",
+      "type": "text",
+      "x": 70,
+      "y": 415,
+      "width": 1050,
+      "height": 150,
+      "text": "MICRO vs FULL PIPELINE: different conclusions\n\nQK norm micro: 7.199 -> 6.093 ms (block medians)\nFull 1024px: 8.612 -> 8.917 s (4 requests / arm)\nAll candidate images changed; PSNR 30.81 - 42.13 dB.",
+      "originalText": "MICRO vs FULL PIPELINE: different conclusions\n\nQK norm micro: 7.199 -> 6.093 ms (block medians)\nFull 1024px: 8.612 -> 8.917 s (4 requests / arm)\nAll candidate images changed; PSNR 30.81 - 42.13 dB.",
+      "fontSize": 18,
+      "fontFamily": 3,
+      "strokeColor": "#374151"
+    },
+    {
+      "id": "risk",
+      "type": "text",
+      "x": 70,
+      "y": 620,
+      "width": 1120,
+      "height": 70,
+      "text": "No perceptual quality gate; fixed-order timing is confounded.\nCandidate removed. Double-block norms and full traces remain.",
+      "originalText": "No perceptual quality gate; fixed-order timing is confounded.\nCandidate removed. Double-block norms and full traces remain.",
+      "fontSize": 17,
+      "fontFamily": 3,
+      "strokeColor": "#b91c1c"
+    }
+  ]
+}
