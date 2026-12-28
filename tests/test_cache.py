@@ -1,6 +1,6 @@
 import threading
 import unittest
-from flux_engine.cache import BoundedCache
+from flux_engine.cache import BoundedCache, reuse_steps
 
 class CacheTests(unittest.TestCase):
     def test_hits_lru_and_limits(self):
@@ -35,5 +35,12 @@ class CacheTests(unittest.TestCase):
         for t in threads: t.join()
         self.assertEqual(len(calls), 1)
         self.assertEqual(c.stats()['entries'], 1)
+
+class ReuseStepsTests(unittest.TestCase):
+    def test_skipped_steps_repeat_the_previous_output(self):
+        calls = []
+        predict = reuse_steps(lambda **kw: calls.append(kw['t']) or kw['t'], {0, 2})
+        self.assertEqual([predict(t=t) for t in range(4)], [0, 1, 1, 3])
+        self.assertEqual(calls, [0, 1, 3])
 
 if __name__ == '__main__': unittest.main()

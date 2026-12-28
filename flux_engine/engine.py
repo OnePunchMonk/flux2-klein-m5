@@ -5,7 +5,7 @@ from pathlib import Path
 import mlx.core as mx
 from mflux.callbacks.instances.memory_saver import MemorySaver
 from mflux.models.flux2.variants.txt2img.flux2_klein import Flux2Klein
-from .cache import BoundedCache
+from .cache import BoundedCache, reuse_steps as reuse_outputs
 
 
 def _arrays(value):
@@ -25,6 +25,10 @@ class _CachedKlein(Flux2Klein):
         # across checkpoints, encoders, quantization modes, or adapter changes.
         self._prompt_cache = BoundedCache(cache_bytes, max_entries=16)
         self._last_cache_hit = False
+        self._reuse_steps = frozenset()
+
+    def _predict(self, transformer):
+        return reuse_outputs(Flux2Klein._predict(transformer), self._reuse_steps)
 
     def _encode_prompt_pair(self, *, prompt, negative_prompt, guidance):
         key = (prompt, negative_prompt, guidance)
@@ -58,7 +62,8 @@ class KleinEngine:
             model=self.model, keep_transformer=True, keep_text_encoder=True,
             cache_limit_bytes=1_000_000_000, num_seeds=2))
 
-    def generate(self, *, prompt, seed, output, width=1024, height=1024, steps=4):
+    def generate(self, *, prompt, seed, output, width=1024, height=1024, steps=4,
+                 reuse_steps=()):
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError('prompt must be non-empty')
         if not isinstance(seed, int) or isinstance(seed, bool):
@@ -67,7 +72,11 @@ class KleinEngine:
             raise ValueError('steps must be 3 or 4')
         if any(not isinstance(n, int) or isinstance(n, bool) or n < 64 or n % 16 for n in (width, height)):
             raise ValueError('width and height must be multiples of 16 and at least 64')
+        if not isinstance(reuse_steps, (list, tuple)) or any(
+                not isinstance(n, int) or isinstance(n, bool) or not 0 < n < steps for n in reuse_steps):
+            raise ValueError('reuse_steps must list step indices from 1 to steps - 1')
         with self._lock:
+            self.model._reuse_steps = frozenset(reuse_steps)
             start = time.perf_counter()
             image = self.model.generate_image(seed=seed, prompt=prompt, width=width,
                                               height=height, num_inference_steps=steps, guidance=1.0)
@@ -77,6 +86,7 @@ class KleinEngine:
             return {'output': str(path), 'generation_seconds': generation_seconds,
                     'cache_hit': self.model._last_cache_hit,
                     'steps': steps,
+                    'reuse_steps': sorted(self.model._reuse_steps),
                     'quantization_bits': self.model.bits,
                     'retain_mlx_cache': self._retain_mlx_cache,
                     'cache': self.model._prompt_cache.stats(),

@@ -102,6 +102,8 @@ FLUX_ENGINE_PYTHON="$PWD/.venv312/bin/python" \
 
 The saved checkpoint takes multiple gigabytes and is not included in this repository. Paths are local; use your existing Hugging Face authentication and accept any applicable model terms when acquiring weights. See [Q4 pilot results](experiments/RESULTS.md) and the [Neon review](docs/neon-review.md). The Python worker also exposes `--quantize` for on-load quantization and `--model-path` for saved mflux-compatible checkpoints; other quantization formats have not been verified.
 
+A request may also set `"reuse_steps":[2]`: at those steps the engine repeats the previous transformer output instead of running it. It is **lossy** and off by default. In a 4-prompt, 1-seed pilot at 1024px it saved about 1.4 s on the saved Q4 model; layout and large text held, small details changed.
+
 The client is a sequential prototype. `Client::spawn` starts a process but does not wait for model readiness; `request` blocks without a timeout, and `shutdown` waits for the worker to exit. It has no model registry, network API, production concurrency, or crash recovery yet.
 
 For FLUX.2 Klein, JSONL requests default to the model's 4-step path. An explicit `"steps":3` selects an **experimental lossy** 3-step schedule; the model has not been retrained for it and quality has not been validated across tasks. The optional `--retain-mlx-cache` flag reproduces an allocator experiment that was slower in our pilot; it is off by default. See the [paired results](experiments/RESULTS.md).
