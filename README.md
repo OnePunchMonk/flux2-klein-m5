@@ -104,6 +104,8 @@ The saved checkpoint takes multiple gigabytes and is not included in this reposi
 
 A request may also set `"reuse_steps":[2]`: at those steps the engine repeats the previous transformer output instead of running it. It is **lossy** and off by default. In a 4-prompt, 1-seed pilot at 1024px it saved about 1.4 s on the saved Q4 model; layout and large text held, small details changed.
 
+Start the worker with `--taef2` (install `pip install -e '.[taef2]'`) to decode with [TAEF2](https://huggingface.co/madebyollin/taef2) through [mlx-taef](https://github.com/IonDen/mlx-taef). It is **lossy** and off by default: decode took 0.12 s against 1.50 s for the full VAE (M5 Pro, 1024px), with slightly more saturated colours. End to end on the saved Q4 model (6 alternating runs in one process, one prompt): 9.71 s default, 8.24 s with `--taef2`, 6.21 s with `--taef2` and `"reuse_steps":[2]`.
+
 The client is a sequential prototype. `Client::spawn` starts a process but does not wait for model readiness; `request` blocks without a timeout, and `shutdown` waits for the worker to exit. It has no model registry, network API, production concurrency, or crash recovery yet.
 
 For FLUX.2 Klein, JSONL requests default to the model's 4-step path. An explicit `"steps":3` selects an **experimental lossy** 3-step schedule; the model has not been retrained for it and quality has not been validated across tasks. The optional `--retain-mlx-cache` flag reproduces an allocator experiment that was slower in our pilot; it is off by default. See the [paired results](experiments/RESULTS.md).

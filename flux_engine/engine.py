@@ -48,14 +48,29 @@ class _ResidentMemorySaver(MemorySaver):
     def call_after_loop(self, seed, prompt, latents, config):
         self.peak_memory = mx.get_peak_memory()
 
+def use_taef2(vae):
+    """Decode with the TAEF2 tiny autoencoder instead of the full VAE decoder (lossy)."""
+    from mlx_taef import TAEF2
+    taef = TAEF2.from_pretrained(include_encoder=False, dtype=mx.bfloat16)
+
+    def decode(packed_latents, tiling_config=None):
+        latents = vae._unpatchify_latents(packed_latents).transpose(0, 2, 3, 1)
+        # ImageUtil.to_image expects NCHW in [-1, 1].
+        return taef.decode(latents).transpose(0, 3, 1, 2) * 2 - 1
+
+    vae.decode_packed_latents = decode
+
 class KleinEngine:
     """One fixed BF16 Klein model; sequential requests, exact-prompt cache only."""
-    def __init__(self, *, cache_bytes=64_000_000, quantize=None, model_path=None, retain_mlx_cache=False):
+    def __init__(self, *, cache_bytes=64_000_000, quantize=None, model_path=None, retain_mlx_cache=False, taef2=False):
         if quantize not in (None, 3, 4, 5, 6, 8):
             raise ValueError('quantize must be 3, 4, 5, 6 or 8')
         self._lock = threading.Lock()
         self._retain_mlx_cache = retain_mlx_cache
         self.model = _CachedKlein(cache_bytes, quantize=quantize, model_path=model_path)
+        self._taef2 = taef2
+        if taef2:
+            use_taef2(self.model.vae)
         # This is a resident mode, not the single-request mflux --low-ram policy.
         saver = _ResidentMemorySaver if retain_mlx_cache else MemorySaver
         self.model.callbacks.register(saver(
@@ -88,6 +103,7 @@ class KleinEngine:
                     'steps': steps,
                     'reuse_steps': sorted(self.model._reuse_steps),
                     'quantization_bits': self.model.bits,
+                    'taef2': self._taef2,
                     'retain_mlx_cache': self._retain_mlx_cache,
                     'cache': self.model._prompt_cache.stats(),
                     'peak_mlx_bytes': mx.get_peak_memory()}

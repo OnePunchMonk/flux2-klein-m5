@@ -4,7 +4,7 @@
 Run one variant per process:  try_ideas.py VARIANT TAG
 Summarise all runs:           try_ideas.py report
 Compare decoders only:        try_ideas.py decoders
-The `taef2` variant needs `mlx-taef` on PYTHONPATH.
+The `taef2` variant needs the `taef2` extra.
 """
 import json
 import math
@@ -49,15 +49,8 @@ def patch(variant, model, state):
         model.text_encoder = Flux2SmallTextEncoder.load(bits=model.bits)
         model.small_text_encoder = True
     elif variant == "taef2":
-        from mlx_taef import TAEF2
-        taef = TAEF2.from_pretrained(include_encoder=False, dtype=mx.bfloat16)
-
-        def decode(packed_latents, tiling_config=None):
-            latents = Flux2VAE._unpatchify_latents(packed_latents).transpose(0, 2, 3, 1)
-            # ImageUtil.to_image expects NCHW in [-1, 1].
-            return taef.decode(latents).transpose(0, 3, 1, 2) * 2 - 1
-
-        model.vae.decode_packed_latents = decode
+        from flux_engine.engine import use_taef2
+        use_taef2(model.vae)
     elif variant == "vae_async":
         def queued(x):
             mx.async_eval(x)
