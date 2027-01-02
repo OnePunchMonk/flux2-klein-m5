@@ -30,7 +30,33 @@ PROMPTS = {
 }
 VARIANTS = ["base", "small_decoder", "taef2", "vae_async", "vae_strip512",
             "small_text", "trim_text", "lowres_step0",
-            "reuse_step2", "linear_step2"]
+            "reuse_step2", "linear_step2", "tome25", "tome50"]
+
+
+def merged_attention(attn, ratio, text=512):
+    """ToMe-style: attend over fewer image tokens, then copy each result back to its merged sources."""
+    def run(x, rope, **kwargs):
+        n = x.shape[1] - text  # square image grid, batch of one
+        grid = np.arange(n).reshape(math.isqrt(n), -1)
+        anchors = grid[::2, ::2].ravel()
+        dst, src = mx.array(anchors), mx.array(np.setdiff1d(grid, anchors))
+        image = x[0, text:].astype(mx.float32)
+        unit = image / mx.linalg.norm(image, axis=1, keepdims=True)
+        similarity = unit[src] @ unit[dst].T
+        best, order = mx.argmax(similarity, axis=1), mx.argsort(-mx.max(similarity, axis=1))
+        merged, kept = order[:int(ratio * n)], order[int(ratio * n):]
+        keep = mx.concatenate([dst, src[kept]])
+        slot = mx.zeros(n, mx.int32)
+        slot[keep] = mx.arange(keep.size)
+        slot[src[merged]] = best[merged]  # anchors come first in keep
+        total = mx.zeros((keep.size, x.shape[2])).at[slot].add(image)
+        count = mx.zeros((keep.size, 1)).at[slot].add(mx.ones((n, 1)))
+        small = mx.concatenate([x[0, :text], (total / count).astype(x.dtype)])[None]
+        rows = mx.concatenate([mx.arange(text), text + keep])
+        out = attn(small, (rope[0][rows], rope[1][rows]), **kwargs)
+        return mx.concatenate([out[:, :text], out[:, text:][:, slot]], axis=1)
+
+    return run
 
 
 def patch(variant, model, state):
@@ -73,6 +99,9 @@ def patch(variant, model, state):
         original_predict = model._predict
         model._predict = lambda transformer: step_cache(
             original_predict(transformer), {2}, variant.startswith("linear"), [])
+    elif variant.startswith("tome"):
+        for block in model.transformer.single_transformer_blocks:
+            block.attn = merged_attention(block.attn, int(variant[4:]) / 100)
     elif variant == "lowres_step0":
         original_predict = model._predict
 

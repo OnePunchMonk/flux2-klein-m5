@@ -15,6 +15,10 @@
 
 8. **[Attention and QK norm audit](08-stage-audit.png)** ([editable](08-stage-audit.excalidraw)) compares isolated stage results with the full-pipeline pilot.
 
+9. **[Where the time goes](09-klein-pipeline.png)** ([editable](09-klein-pipeline.excalidraw)) shows the request path, the two opt-in lossy speedups and their measured 1024px timings.
+
+10. **[Speed ideas tried](10-klein-ideas.png)** ([editable](10-klein-ideas.excalidraw)) lists every idea by stage, kept or rejected, with the reason.
+
 PNG previews were rendered with a local fallback after the skill renderer could not load its external module; they were visually inspected.
 
 Open an `.excalidraw` file in Excalidraw to edit. Solid arrows show the request/data flow. Stage releases must wait for outstanding GPU work, and a Python reference disappearing alone does not prove that physical memory was reclaimed.
